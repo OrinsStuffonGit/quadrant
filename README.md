@@ -2,7 +2,7 @@
 
 ## **[▶ Play Quadrant in Your Browser](https://orinsstuffongit.github.io/quadrant/)**
 
-**Quadrant** is a tactical fantasy board game fought across four elemental quadrants — four realms, one crown. This is the first public release (**v0.47**). It runs directly in a desktop web browser, with nothing to download or install.
+**Quadrant** is a tactical fantasy board game fought across four elemental quadrants — four realms, one crown. Current release: **v0.49** (featuring 9 built-in factions, including the new Spacers / Lunar quadrant). It runs directly in a desktop web browser, with nothing to download or install.
 
 ![Quadrant title screen](screenshots/title.png)
 
