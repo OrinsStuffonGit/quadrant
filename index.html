@@ -4,7 +4,7 @@
   Author / Creator: Orin Wells
   Copyright (c) 2026 Orin Wells. Free to play, noncommercial use only. All commercial rights reserved.
   Provenance: original work created for Orin Wells's Quadrant project. All embedded artwork and audio carry hidden
-  ownership metadata (XMP in WebP/JPEG, ID3v2 in MP3). Build v0.53.
+  ownership metadata (XMP in WebP/JPEG, ID3v2 in MP3). Build v0.54.
 -->
 <html><head><meta charset="utf-8"><title>Quadrant</title>
 <style>
@@ -171,7 +171,9 @@ body.showlog #right{display:flex!important}body.showlog #sideR{width:440px}body.
 .scard .shd{font:700 14px Georgia,serif;letter-spacing:4px;color:#e8c66a;text-transform:uppercase;border-bottom:1px solid rgba(232,198,106,.35);padding-bottom:7px;width:100%;text-align:center}
 .scard .srow{display:flex;align-items:center;gap:12px;font:600 18px Georgia,serif;color:#efe4c4}
 #seats{display:grid;grid-template-columns:1fr;gap:8px;width:100%;font-size:17px!important}
-#seats>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 12px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid rgba(232,198,106,.22);font:600 17px Georgia,serif;color:#e9dfc2;text-transform:capitalize}
+#seats>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid rgba(232,198,106,.22);font:600 16px Georgia,serif;color:#e9dfc2;text-transform:capitalize}
+#seats .seat-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#seats select.facksel{max-width:220px}
 #setup select{font:600 17px Georgia,serif;padding:4px 8px;border-radius:7px;background:#1b1f2c;color:#ffe9a8;border:1px solid #b8913d}
 .sfast{display:flex;align-items:center;gap:8px;font:600 16px Georgia,serif;color:#cfc4a4;cursor:pointer}
 .sfast input{width:18px;height:18px;accent-color:#d9a640}
@@ -538,12 +540,96 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
 #setupFit #kofiSupport{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:180px;padding:4px 20px;color:#dbc793;text-decoration:underline;text-decoration-color:rgba(219,199,147,.45);text-underline-offset:4px;font:15px/1.2 Georgia,'Times New Roman',serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #setupFit #kofiSupport:hover,#setupFit #kofiSupport:active{color:#ffe9a8}
 #setupFit #kofiSupport:focus-visible{outline:2px solid #ffe9a8;outline-offset:2px;border-radius:6px}
+
+/* ===== v0.54: Phone Mode (auto-enabled on touch / narrow screens; desktop untouched) ===== */
+#boardCam{position:relative;width:100%;height:100%;transform-origin:0 0;will-change:transform}
+#boardCam.cam-anim{transition:transform .32s cubic-bezier(.22,.8,.36,1)}
+#phRotateHint,#phTabL,#phTabR,#phDrawerBack,#phSheetBack,#phStatSheet,#phMiniWrap{display:none}
+
+body.phone-mode{overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body.phone-mode #top{padding:3px 6px;gap:5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.phone-mode #hdr{font-size:14px;white-space:nowrap;padding:3px 7px!important}
+body.phone-mode #ctl{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:none}
+body.phone-mode #ctl button,body.phone-mode #ctl label{font-size:12px;padding:4px 7px;white-space:nowrap}
+body.phone-mode #wrap{display:flex!important;justify-content:center;align-items:center;padding:2px!important;gap:0!important;height:calc(100dvh - 42px);overflow:hidden}
+body.phone-mode #left{margin-top:0!important;overflow:hidden;border-radius:6px;touch-action:none}
+
+/* Portrait gentle hint */
+body.phone-mode.phone-portrait #phRotateHint:not(.dismissed){display:flex;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:45;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;background:rgba(16,18,28,.94);border:1px solid #c9a24a;color:#ffe9a8;font:600 12px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.65);white-space:nowrap}
+#phRotateHint button{background:none;border:none;color:#ffe9a8;font-size:16px;padding:0 2px;line-height:1;min-width:24px;min-height:24px}
+
+/* Edge drawer tabs & slide-out side panels */
+body.phone-mode #phTabL,body.phone-mode #phTabR{display:flex;position:fixed;top:50%;transform:translateY(-50%);z-index:39;align-items:center;justify-content:center;width:28px;min-height:76px;padding:6px 2px;background:rgba(20,23,35,.92);border:1px solid #b8913d;color:#ffe9a8;font:700 11px Georgia,serif;writing-mode:vertical-rl;letter-spacing:1px;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+body.phone-mode #phTabL{left:0;border-left:none;border-radius:0 10px 10px 0}
+body.phone-mode #phTabR{right:0;border-right:none;border-radius:10px 0 0 10px}
+body.phone-mode #phDrawerBack.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
+body.phone-mode #sideL,body.phone-mode #sideR{display:flex!important;flex-direction:column;position:fixed;top:0;bottom:0;width:min(82vw,310px)!important;max-width:310px;padding:10px 8px;background:#141620;z-index:41;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:transform .22s ease;box-shadow:0 0 24px rgba(0,0,0,.85);gap:8px;box-sizing:border-box}
+body.phone-mode #sideL{left:0;transform:translateX(-105%);border-right:2px solid #b8913d}
+body.phone-mode #sideR{right:0;transform:translateX(105%);border-left:2px solid #b8913d}
+body.phone-mode #sideL.drawer-open,body.phone-mode #sideR.drawer-open{transform:translateX(0)}
+body.phone-mode #sideL .fpan,body.phone-mode #sideR .fpan{flex:none;min-height:auto}
+body.phone-mode #right{width:100%!important;max-width:none}
+body.phone-mode #log{height:180px;font-size:12px}
+
+/* Minimap & camera reset */
+body.phone-mode #phMiniWrap{display:flex;position:absolute;top:6px;right:6px;z-index:12;flex-direction:column;align-items:flex-end;gap:4px}
+#phMini{width:76px;height:76px;border-radius:7px;border:1.5px solid #c9a24a;background:rgba(10,12,18,.88);box-shadow:0 2px 10px rgba(0,0,0,.7);touch-action:none;cursor:pointer}
+#phCamReset{font-size:12px;padding:3px 7px;border-radius:6px;background:rgba(18,21,32,.9);border:1px solid #c9a24a;color:#ffe9a8;line-height:1.1}
+
+/* Long-press stat card bottom sheet */
+body.phone-mode #phSheetBack.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:49}
+body.phone-mode #phStatSheet.open{display:flex;flex-direction:column;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:74dvh;overflow-y:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1f2334,#11131d);border-top:2px solid #c9a24a;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.85);color:#efe4c4;animation:phSheetUp .18s ease-out}
+@keyframes phSheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#phStatSheet .phs-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#phStatSheet .phs-title{font:700 17px Georgia,serif;color:#ffe9a8}
+#phStatSheet .phs-close{min-width:36px;min-height:36px;border-radius:50%;font-size:20px;line-height:1;padding:0;background:#272c40;border:1px solid #c9a24a;color:#ffe9a8}
+#phStatSheet .phs-body{display:flex;gap:12px;align-items:flex-start}
+#phStatSheet .phs-img{width:110px;max-height:150px;object-fit:contain;border-radius:10px;border:1.5px solid #c9a24a;background:#0d0f17;flex:none}
+#phStatSheet .phs-stats{flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;font:600 13px system-ui,sans-serif}
+#phStatSheet .phs-stat{background:rgba(0,0,0,.35);border:1px solid rgba(201,162,74,.28);border-radius:8px;padding:5px 8px}
+#phStatSheet .phs-stat .k{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#b8ab8a}
+#phStatSheet .phs-stat .v{font-size:15px;color:#fff}
+#phStatSheet .phs-note{font:12.5px/1.35 system-ui,sans-serif;color:#cfd6e6;background:rgba(0,0,0,.3);padding:6px 9px;border-radius:8px}
+
+/* Full-screen battle overlay on phones with large thumb buttons */
+body.phone-mode #boBack{position:fixed;inset:0;z-index:59;background:rgba(4,7,14,.85)}
+body.phone-mode #bo{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100dvh!important;transform:none!important;border:none!important;border-radius:0!important;z-index:60!important}
+body.phone-mode #bo::after{display:none}
+body.phone-mode #boTitle{top:6px;font-size:15px}
+body.phone-mode .bof{top:30px;width:40%;max-width:210px}
+body.phone-mode #boL{left:4%}
+body.phone-mode #boR{right:4%}
+body.phone-mode .fig{position:relative;top:auto;left:auto;width:100%;height:min(36dvh,190px);margin:4px auto 0}
+body.phone-mode .pills{top:auto;position:relative;margin:2px 0}
+body.phone-mode .stk{top:42%}
+body.phone-mode #boMid{left:50%;top:22%;transform:translateX(-50%);width:150px}
+body.phone-mode #boPrompt{bottom:124px;font-size:13px;padding:0 10px}
+body.phone-mode #boRes{bottom:126px;font-size:18px;min-height:36px}
+body.phone-mode #boRoll{bottom:128px;min-height:52px;min-width:170px;font-size:19px;border-radius:12px}
+body.phone-mode #boStance{bottom:122px;gap:8px}
+body.phone-mode #boStance button{min-height:50px;min-width:92px;font-size:16px;border-radius:10px}
+body.phone-mode #boPassBtn{min-height:54px;padding:12px 28px;font-size:20px;border-radius:12px}
+body.phone-mode #boQueue{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,12,20,.6),rgba(10,12,20,.96) 28%);border-radius:0}
+body.phone-mode #qBtns{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+body.phone-mode #qBtns button{min-height:48px;font-size:13px;font-weight:700;padding:6px 4px;border-radius:10px;touch-action:manipulation;white-space:nowrap}
+body.phone-mode #qTip{display:none!important}
+
+/* Compact setup screen on phones */
+body.phone-mode .scard{min-width:0;width:min(94vw,520px);padding:14px 14px;gap:9px;box-sizing:border-box}
+body.phone-mode .crest svg{width:76px;height:76px}
+body.phone-mode .wordmark{font-size:40px;letter-spacing:8px;padding-left:8px}
+body.phone-mode .stag{font-size:11px;letter-spacing:3px}
+body.phone-mode #setup select{font-size:14px;padding:5px 6px}
+body.phone-mode #bStart{font-size:20px;padding:11px 28px}
+
 </style></head><body>
-<div id="top"><div id="hdr">-</div><span id="modePill" style="display:none;font:700 12px Georgia,serif;color:#ffe9a8;border:1px solid #c9a24a;border-radius:12px;padding:2px 10px;background:rgba(10,12,20,.8);white-space:nowrap"></span><div id="ctl"><button id="bRoll" style="display:none">Roll</button><button id="bMove" style="display:none">Move</button><button id="bShoot" style="display:none">Shoot</button><button id="bSuper" style="display:none">&#9889; Super</button><button id="bMagic" style="display:none">King's Magic</button><button id="bEnd" style="display:none">No moves &mdash; End turn</button><button id="bNew">New game</button><label><input type="checkbox" id="cFast"> Fast AI</label><button id="bSnd">&#128266; Sound</button><button id="bLog" title="Show/hide the stats &amp; log panel (always tracked under the hood)">&#128220; Log</button></div></div>
+<div id="phDrawerBack"></div><button id="phTabL" type="button">Quads</button><button id="phTabR" type="button">Log</button><div id="phRotateHint"><span>&#128241; Rotate to landscape for the best board view</span><button id="phRotateX" type="button" aria-label="Dismiss">&times;</button></div><div id="phSheetBack"></div><div id="phStatSheet" role="dialog" aria-label="Unit stats"></div>
+<div id="top"><div id="hdr">-</div><span id="modePill" style="display:none;font:700 12px Georgia,serif;color:#ffe9a8;border:1px solid #c9a24a;border-radius:12px;padding:2px 10px;background:rgba(10,12,20,.8);white-space:nowrap"></span><div id="ctl"><button id="bRoll" style="display:none">Roll</button><button id="bMove" style="display:none">Move</button><button id="bShoot" style="display:none">Shoot</button><button id="bSuper" style="display:none">&#9889; Super</button><button id="bMagic" style="display:none">King's Magic</button><button id="bEnd" style="display:none">No moves &mdash; End turn</button><button id="bNew">New game</button><label><input type="checkbox" id="cFast"> Fast Computer</label><button id="bSnd">&#128266; Sound</button><button id="bLog" title="Show/hide the stats &amp; log panel (always tracked under the hood)">&#128220; Log</button></div></div>
 <div id="wrap">
  <div class="side" id="sideL"><div class="fpan" id="fp0"></div><div class="fpan" id="fp3"></div></div>
  <div id="left" style="position:relative;flex:none">
- <canvas id="cv" width="1280" height="1280"></canvas>
+ <div id="boardCam"><canvas id="cv" width="1280" height="1280"></canvas></div>
+ <div id="phMiniWrap"><canvas id="phMini" width="80" height="80"></canvas><button id="phCamReset" type="button" title="Toggle whole board">&#x26F6;</button></div>
  <div id="toast"></div>
 <div id="dieCard" role="dialog" aria-label="Dice roll"><button id="dieX" type="button" title="Cancel (Esc)">&times;</button><div id="dieWrap"></div><div id="dieInfo"><div id="dieBadge"></div><div id="dieMsg"></div><button id="dieBtn" type="button">&#127922; Roll</button></div></div>
 <div id="dieMini"></div>
@@ -577,7 +663,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
   <details><summary>Notes &amp; assumptions</summary>
    <ul style="margin:4px 0;padding-left:18px">
    <li>Beasts: Leviathan (ocean), Yeti (tundra), Wendigo (jungle), Chupacabra (desert), Gargoyle (mountains), Sasquatch (forest), Giant Cave Spider (cave), Bog Beast (swamp). Infantry: Squid, Polar Bear, Boa Constrictor, Scorpion, Billy Goat, Koala Bear, Bat, Snapping Turtle.</li>
-   <li>Stat cards: hover (or tap/select) any piece and its illustrated card + live colour-coded stats appear in its own quadrant&#39;s side block; acting and fighting pieces (human or AI) populate automatically. Click/tap a block to enlarge it (click anywhere, the x or Esc to close). Right-click is no longer used.</li>
+   <li>Stat cards: hover (or tap/select) any piece and its illustrated card + live colour-coded stats appear in its own quadrant&#39;s side block; acting and fighting pieces (human or Computer) populate automatically. Click/tap a block to enlarge it (click anywhere, the x or Esc to close). Right-click is no longer used.</li>
    <li>Combat Specials: each piece may use its Special only ONCE per game (spent after it is played in a 2D battle).</li>
    <li>Infantry gang-up: simplified. Each Infantry fights its own battle on its own turn.</li>
    <li>Beast melee: every melee attack on or by a Beast goes straight into the 2D 3-Beat Clash, like any other melee. Beasts never harm Kings.</li>
@@ -594,7 +680,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
    <li><b>v0.30:</b> Range Troop shots roll automatically (no click needed). Projectiles by Quadrant: Forest arrows, Jungle blowgun darts, Cave lobbed crystals, Desert sunfire arrows, Ocean coral harpoons, Tundra ice shards, Mountains thrown axes, Swamp poison globs.</li>
    <li>Ranged shot: one exchange. The Range Troop rolls its attack die (d4), the target rolls the same die, ties reroll. Range Troop higher: damage = attack, armor first then health. Target higher: blocked. The target never strikes back and the Range Troop is never repelled; it can only hit back on its own turn by landing on the Range Troop's square. Beasts shot at follow the same rule.</li>
    <li>Hover shows a piece's modifiers, base movement, die and effective movement where it stands.</li>
-   <li>Armies: choose 2, 3 or 4 armies in setup, and set each one to Human or AI (2 humans can play head to head). 2 armies sit in opposite corners (top-left and bottom-right); 3 armies use top-left, top-right and bottom-right.</li>
+   <li>Armies: choose 2, 3 or 4 armies in setup, and set each one to Human or Computer (2 humans can play head to head). 2 armies sit in opposite corners (top-left and bottom-right); 3 armies use top-left, top-right and bottom-right.</li>
    <li>Quads with no army get 3 of their home Beast (same stats). These roam randomly inside their quad but attack any army piece next to them, and strike first on home turf. Fallen Beasts stay fallen. Quads with an army keep their single predator.</li>
    <li>Battle screen: every battle and shot shows a side-by-side overlay (attacker left, defender right) with dice, a lunge, hit/block flash and damage numbers. Art is embedded for Atlantis and Dune Clans only; others show icon tokens. Use Battle Test on the start screen to try any matchup.</li>
    <li>No repel roll: clicking to attack in melee (Infantry, King's Guards, Cavalry, Range Troops in melee, Kings and Beasts) always opens the 2D battle. Only Range Troop ranged shots resolve on the board.</li>
@@ -627,7 +713,8 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
   <div class="srow">Game Mode <select id="gmode"><option value="standard" selected>Standard</option><option value="survival">Survival Mode</option><option value="ctf">Capture the Flag</option><option value="koth">King of the Hill</option></select></div>
   <div id="modeNote" style="font:600 13px Georgia,serif;color:#ffe9a8;max-width:420px;text-align:center"></div>
   <div id="seats"></div>
-  <label class="sfast"><input type="checkbox" id="sFast"> Fast AI turns</label>
+  <div id="seatErr" style="display:none;color:#ff8a8a;font:700 13px Georgia,serif;text-align:center;max-width:460px"></div>
+  <label class="sfast"><input type="checkbox" id="sFast"> Fast Computer turns</label>
   <details class="qtref"><summary>&#10070; Quadrant Traits &amp; Matchups &#10070;</summary><div id="qtSetup"></div></details>
   <div class="cqrow"><label class="cqbtn" for="cqFile">&#128194; Load Custom Quadrant (.json)</label><input type="file" id="cqFile" accept=".json,application/json" style="display:none"><span id="cqBadge" class="cqbadge">No custom Quadrants loaded</span></div>
   <div id="cqStatus"></div>
@@ -648,8 +735,8 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
  </div>
 </div>
 <div id="btpick"><div style="font-size:22px">Battle Test</div>
- <div class="row">Attacker (left): <select id="btAf"></select><select id="btAt"></select><select id="btAc"><option value="a">AI</option><option value="h">Human</option></select></div>
- <div class="row">Defender (right): <select id="btBf"></select><select id="btBt"></select><select id="btBc"><option value="a">AI</option><option value="h">Human</option></select></div>
+ <div class="row">Attacker (left): <select id="btAf"></select><select id="btAt"></select><select id="btAc"><option value="a">Computer</option><option value="h">Human</option></select></div>
+ <div class="row">Defender (right): <select id="btBf"></select><select id="btBt"></select><select id="btBc"><option value="a">Computer</option><option value="h">Human</option></select></div>
  <div class="row">Arena: <select id="btArena"><option value="auto">Auto (defender's home)</option><option value="ocean">Ocean</option><option value="tundra">Tundra</option><option value="jungle">Jungle</option><option value="desert">Desert</option><option value="mountains">Mountains</option><option value="forest">Forest</option><option value="cave">Cave</option><option value="swamp">Swamp</option><option value="lunar">Lunar</option><option value="clockwork">Clockwork</option><option value="prehistoric">Prehistoric</option><option value="center">Center plaza</option></select></div>
  <div class="row">Type: <select id="btMode"><option value="melee">Melee battle</option><option value="shot">Range Troop shot (attacker must be a Range Troop)</option></select></div>
  <div style="font-size:12px;color:#aaa">All 66 fighters have battle art. If either side is Human, you queue the 3-beat moves by hand.</div>
@@ -658,7 +745,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
  <div class="row" style="display:flex;gap:12px"><button id="btAgain" style="font-size:18px">Fight again</button> <button id="btBack" style="font-size:18px">Back</button></div></div>
 <div id="banner"></div>
 <script>
-const GAME_VER='v0.53';
+const GAME_VER='v0.54';
 /* Provenance / ownership signature (v0.42) */
 const QUADRANT_PROVENANCE=Object.freeze({project:'Quadrant Board Game',author:'Orin Wells',copyright:'Copyright (c) 2026 Orin Wells',license:'Free to play, noncommercial use only. All commercial rights reserved.',build:'v0.42',fingerprint:'QW-d9100f2587cfa625',taggedAssets:250});
 const TOP_PAD=22; // v0.29: version badge + top headroom (board units) for the piece overlay canvas
@@ -703,21 +790,69 @@ function log(s){G.log.push(s);const d=document.createElement('div');d.textConten
 
 const CORNER_NAMES=['top-left','top-right','bottom-right','bottom-left'];
 const SEATS={2:[0,2],3:[0,1,2],4:[0,1,2,3]}; // 2 armies sit in opposite corners
+function factionOptionsHTML(){
+  const keys=Object.keys(TERR);
+  return '<option value="">Random faction</option>'+keys.map(k=>{
+    const fn=FACT[k]||k;
+    const tn=k.charAt(0).toUpperCase()+k.slice(1);
+    return '<option value="'+k+'">'+fn+' ('+tn+')</option>';
+  }).join('');
+}
+function syncFactionSelects(){
+  const n=parseInt($('na').value),seats=SEATS[n]||[];
+  const picks={},counts={};
+  for(const q of seats){const fs=$('fact'+q);const v=fs?fs.value:'';picks[q]=v;if(v)counts[v]=(counts[v]||0)+1}
+  const dups=Object.keys(counts).filter(k=>counts[k]>1);
+  for(const q of seats){
+    const fs=$('fact'+q);if(!fs)continue;
+    for(const opt of fs.options){
+      if(!opt.value){opt.disabled=false;continue}
+      opt.disabled=Object.keys(picks).some(oq=>Number(oq)!==q&&picks[oq]===opt.value);
+    }
+  }
+  const err=$('seatErr'),btn=$('bStart');
+  if(dups.length){
+    const names=dups.map(k=>FACT[k]||k).join(', ');
+    if(err){err.textContent='Duplicate faction selected: '+names+'. Each army must use a different faction.';err.style.display='block'}
+    if(btn)btn.disabled=true;
+    return false;
+  }
+  if(err){err.textContent='';err.style.display='none'}
+  if(btn)btn.disabled=false;
+  return true;
+}
 function seatRows(){
+  const prevCtrl={},prevFact={};
+  [0,1,2,3].forEach(q=>{const s=$('seat'+q);if(s)prevCtrl[q]=s.value;const f=$('fact'+q);if(f)prevFact[q]=f.value});
   const n=parseInt($('na').value),box=$('seats');box.innerHTML='';
-  SEATS[n].forEach((q,i)=>{const d=document.createElement('div');d.textContent=CORNER_NAMES[q]+' army: ';
-    const sel=document.createElement('select');sel.id='seat'+q;sel.innerHTML='<option value="h">Human</option><option value="a">AI</option>';sel.value=i===0?'h':'a';
-    d.appendChild(sel);box.appendChild(d)});
+  const fHtml=factionOptionsHTML();
+  SEATS[n].forEach((q,i)=>{
+    const d=document.createElement('div');
+    const lbl=document.createElement('span');lbl.textContent=CORNER_NAMES[q]+' army:';
+    const ctrls=document.createElement('span');ctrls.className='seat-ctrls';
+    const sel=document.createElement('select');sel.id='seat'+q;sel.innerHTML='<option value="h">Human</option><option value="a">Computer</option>';
+    sel.value=prevCtrl[q]!=null?prevCtrl[q]:(i===0?'h':'a');
+    const fs=document.createElement('select');fs.id='fact'+q;fs.className='facksel';fs.title='Choose faction for this quadrant (no duplicates)';
+    fs.innerHTML=fHtml;
+    if(prevFact[q]&&TERR[prevFact[q]])fs.value=prevFact[q];
+    fs.onchange=syncFactionSelects;
+    ctrls.appendChild(sel);ctrls.appendChild(fs);
+    d.appendChild(lbl);d.appendChild(ctrls);box.appendChild(d);
+  });
+  syncFactionSelects();
 }
 function newGame(humans,armies){
   try{confettiStop()}catch(e){}
   try{dieCancel()}catch(e){}GEN++;PID=0;
   armies=armies||4;
-  let seats,humanOf={};
-  if(Array.isArray(humans)){seats=humans.map(x=>x.q);humans.forEach(x=>humanOf[x.q]=!!x.human)}
+  let seats,humanOf={},factionOf={};
+  if(Array.isArray(humans)){seats=humans.map(x=>x.q);humans.forEach(x=>{humanOf[x.q]=!!x.human;if(x.faction&&TERR[x.faction])factionOf[x.q]=x.faction})}
   else{seats=SEATS[armies];seats.forEach((q,i)=>humanOf[q]=i<humans)}
   const active=q=>seats.includes(q);
-  const tn=shuffle(Object.keys(TERR)).slice(0,4);
+  const usedFactions=new Set(),tn=[null,null,null,null];
+  for(const q of seats){const f=factionOf[q];if(f&&!usedFactions.has(f)){tn[q]=f;usedFactions.add(f)}}
+  const remFactions=shuffle(Object.keys(TERR).filter(k=>!usedFactions.has(k)));
+  let riF=0;for(let q=0;q<4;q++){if(!tn[q])tn[q]=remFactions[riF++]}
   G={gen:GEN,tn,blocked:new Set(),home:new Map(),pieces:[],players:[0,1,2,3].map(i=>({alive:active(i),human:!!humanOf[i],active:active(i)})),seats:seats.slice(),cur:null,turn:null,fight:null,busy:false,over:false,fast:$('cFast').checked,fightWait:null,turnDone:null,log:[],dice:'-',hover:null,starts:[],killed:[],campTurns:[0,0,0,0],gates:[],gateNext:0,aiStats:{moves:0,shuffle:0,warps:0,attacks:0,shots:0}};
   {const pool=shuffle(AI_STYLES);let si=0;for(const q of seats){const P0=G.players[q];P0.style=(!P0.human&&si<pool.length)?pool[si++]:null}}
   $('log').innerHTML='';$('banner').style.display='none';$('fight').style.display='none';
@@ -754,8 +889,8 @@ function newGame(humans,armies){
   if(G.mode==='ctf')log('Flags: '+G.flags.map(f=>flagName(f.f)+' at ('+f.r+','+f.c+')').join(', '));
   $('setup').style.display='none';
   log('King Jewels: '+G.jewels.map(j=>pnc(j.f)+' Jewel at ('+j.r+','+j.c+')').join(', '));
-  log('Corners: '+[0,1,2,3].map(q=>CORNER_NAMES[q]+': '+(active(q)?pnc(q)+(humanOf[q]?' [human]':' [AI]'):G.tn[q]+' - no army, 3 '+ANI[G.tn[q]][0]+'s')).join(', '));
-  log('AI playstyles: '+(seats.filter(q=>!humanOf[q]).map(q=>pnc(q)+' = '+G.players[q].style).join(', ')||'none'));
+  log('Corners: '+[0,1,2,3].map(q=>CORNER_NAMES[q]+': '+(active(q)?pnc(q)+(humanOf[q]?' [human]':' [Computer]'):G.tn[q]+' - no army, 3 '+ANI[G.tn[q]][0]+'s')).join(', '));
+  log('Computer playstyles: '+(seats.filter(q=>!humanOf[q]).map(q=>pnc(q)+' = '+G.players[q].style).join(', ')||'none'));
   render();
   loop(GEN).catch(e=>{if(e!=='abort')console.error(e)});
 }
@@ -970,7 +1105,7 @@ function qtTableHTML(){
 }
 
 /* ===== v0.40 Item 5: single-player Game Modes (Standard, Survival, Capture the Flag, King of the Hill) ===== */
-const GAME_MODES={standard:{n:'Standard',d:'Classic Quadrant rules.'},survival:{n:'Survival Mode',d:'All AI armies ally against you and push for your King. Defeat every AI King to win; the survival ends if every human King falls.'},ctf:{n:'Capture the Flag',d:'Capture an enemy Flag and carry it back to your own home Flag square to win.'},koth:{n:'King of the Hill',d:'Hold the center zone with any army piece for 3 turns in a row to win.'}};
+const GAME_MODES={standard:{n:'Standard',d:'Classic Quadrant rules.'},survival:{n:'Survival Mode',d:'All Computer armies ally against you and push for your King. Defeat every Computer King to win; the survival ends if every human King falls.'},ctf:{n:'Capture the Flag',d:'Capture an enemy Flag and carry it back to your own home Flag square to win.'},koth:{n:'King of the Hill',d:'Hold the center zone with any army piece for 3 turns in a row to win.'}};
 const KOTH_TURNS=3; // v0.43: Survival has no round limit
 let SETUP_MODE='standard';
 const gmMode=()=>(G&&G.mode)||'standard';
@@ -1049,13 +1184,13 @@ function survivalKingFallen(t,killer){
   }
   if(human)return; // other human Kings still stand: the survival continues
   const aiLeft=G.seats.some(q=>gmIsAIArmy(q)&&G.players[q].alive);
-  if(!aiLeft)modeWin(hs[0],(hs.length>1?'The human armies win! Every AI King is defeated':pnc(hs[0])+' wins! Every AI King is defeated'))
+  if(!aiLeft)modeWin(hs[0],(hs.length>1?'The human armies win! Every Computer King is defeated':pnc(hs[0])+' wins! Every Computer King is defeated'))
 }
 /* ---- HUD pill ---- */
 function gmHud(){
   const el=$('modePill');if(!el||!G)return;
   const m=gmMode();let txt='';
-  if(m==='survival'){const aiN=G.seats.filter(q=>gmIsAIArmy(q)&&G.players[q]&&G.players[q].alive).length;txt='SURVIVAL: Round '+(G.round||1)+' - AI Kings left: '+aiN}
+  if(m==='survival'){const aiN=G.seats.filter(q=>gmIsAIArmy(q)&&G.players[q]&&G.players[q].alive).length;txt='SURVIVAL: Round '+(G.round||1)+' - Computer Kings left: '+aiN}
   else if(m==='ctf'){const held=(G.flags||[]).filter(f=>f.by>=0).length,drop=(G.flags||[]).filter(f=>f.by<0&&!(f.r===f.hr&&f.c===f.hc)).length;txt='CAPTURE THE FLAG'+(held?' - '+held+' carried':'')+(drop?' - '+drop+' dropped':'')}
   else if(m==='koth'){const h=G.hill?G.hill.holder:-1;txt='KING OF THE HILL: '+(h>=0?pnc(h)+' '+G.hill.n+' / '+KOTH_TURNS:'center open')}
   else txt='STANDARD';
@@ -1280,7 +1415,7 @@ function renderItemIcon(spec,size){
   TPL_ITEM_CACHE[ck]=url;return url;
 }
 /* ---- setup screen: Load Custom Quadrant ---- */
-function refreshCustomBadge(){
+function refreshCustomBadge(){try{if($('seats')&&$('seats').children.length)seatRows()}catch(e){}
   const el=$('cqBadge');if(!el)return;const ids=Object.keys(CUSTOM_QUADRANTS);
   el.textContent=ids.length?'Custom Quadrants loaded: '+ids.map(id=>(CUSTOM_QUADRANTS[id].name||id)+' / '+FACT[id]).join(', ')+' (added to the random Quadrant pool)':'No custom Quadrants loaded';
   el.classList.toggle('on',ids.length>0);
@@ -2704,7 +2839,8 @@ async function loop(g){
       const pl=S[(fi+i)%S.length];if(!G.players[pl].alive)continue;
       if(G.fight||G.busy)log('!!! turn would start during a battle');
       G.cur=pl;G.act=null;render();
-      log(pnc(pl)+"'s turn ("+(G.players[pl].human?'human':'AI')+')');
+      log(pnc(pl)+"'s turn ("+(G.players[pl].human?'human':'Computer')+')');
+      try{if(window.__phCam&&G.players[pl].human)window.__phCam.focusQuad(pl)}catch(e){}
       try{snd(G.players[pl].human?'turn':'turnai')}catch(e){}
       if(G.players[pl].human&&G.seats.filter(q=>G.players[q].human).length>=2)await turnBanner(pl);
       if(G.players[pl].human)await humanTurn(pl);else await aiTurn(pl);
@@ -2853,20 +2989,30 @@ async function humanTurn(pl){
   await guard(new Promise(res=>G.turnDone=res));
   G.turn=null;
 }
-function endTurn(){dieCancel();if(G)G.act=null;const f=G.turnDone;G.turnDone=null;if(f)f()}
+function endTurn(){dieCancel();if(G){G.act=null;G.pendingAct=null}const f=G.turnDone;G.turnDone=null;if(f)f()}
 const canAct=()=>G&&G.turn&&!G.busy&&!G.over&&!DIE.lock;
-function selectPiece(p){ // free switching: click any friendly piece to instantly see every legal square within its fixed range, until you act
+function selectPiece(p){ if(G)G.pendingAct=null; // free switching: click any friendly piece to instantly see every legal square within its fixed range, until you act
   try{snd('select')}catch(e){}
   const T=G.turn;dieCancel();T.sel=p;T.mode='move';T.reach=null;T.shoot=null;T.moved=false;T.enemyClicks=0;
   T.eff=effMove(p).eff;
   T.reach=reachFor(p,T.eff);
   T.shoot=p.t==='A'?archerTargets(p):null;
   render();
+  try{if(window.__phCam)window.__phCam.focusSelection(p,G.turn)}catch(e){}
 }
 function postMoveAttacks(p){ // after moving: adjacent enemies = melee, archer ranged targets from new square
   const atk=new Map();
   for(const[dr,dc]of DIRS){const o=pieceAt(p.r+dr,p.c+dc);if(o&&isEnemy(p,o))atk.set(key(o.r,o.c),1)}
   return{moves:new Map(),atk};
+}
+function phTwoTapCheck(kind,sel,r,c){
+  if(!document.body.classList.contains('phone-mode'))return true;
+  const pa=G.pendingAct;
+  if(pa&&pa.selId===sel.id&&pa.r===r&&pa.c===c&&pa.kind===kind){G.pendingAct=null;return true}
+  G.pendingAct={r,c,kind,selId:sel.id};
+  toast(kind==='move'?'Tap again to move':(kind==='shoot'?'Tap again to shoot':'Tap again to attack'),r,c);
+  render();
+  return false;
 }
 function onCell(r,c){
   if(!canAct())return;
@@ -2875,17 +3021,20 @@ function onCell(r,c){
     const adj=p&&Math.max(Math.abs(p.r-sel.r),Math.abs(p.c-sel.c))===1;
     if(p&&isEnemy(sel,p)&&sel.t==='A'&&!adj&&T.shoot){
       const t=T.shoot.find(x=>x.p===p);
-      if(t){bark('atk',sel);run(async()=>{await doShot(sel,t);endTurn()});return}
+      if(t){if(!phTwoTapCheck('shoot',sel,r,c))return;bark('atk',sel);run(async()=>{await doShot(sel,t);endTurn()});return}
     }
     if(T.reach&&T.reach.atk.has(k)){
+      if(!phTwoTapCheck('atk',sel,r,c))return;
       const eff=T.eff,reach=T.reach;
       bark('atk',sel);run(async()=>{await doMove(sel,r,c,true,eff,reach);endTurn()});return;
     }
     if(!T.moved&&T.reach&&T.reach.moves.has(k)){
+      if(!phTwoTapCheck('move',sel,r,c))return;
       const eff=T.eff,reach=T.reach;
       bark('move',sel);run(async()=>{await doMove(sel,r,c,false,eff,reach);endTurn()});return;
     }
   }
+  if(G.pendingAct){G.pendingAct=null;render()}
   if(T.moved)return;
   if(sel&&p&&p!==sel&&p.t==='K'&&p.owner===sel.owner&&sel.carry!=null&&sel.carry>=0&&adjKing(sel,p)){
     const cj=G.jewels[sel.carry];
@@ -3152,7 +3301,7 @@ async function aiTurn(pl){
       consider({v,kind:'move',p,k});
     }
   }
-  if(!best){log(pnc(pl)+' AI has no legal move.');return}
+  if(!best){log(pnc(pl)+' Computer has no legal move.');return}
   const p=best.p;
   let eff=effMove(p).eff,rc=null;
   if(best.kind!=='shot')rc=reachFor(p,eff);
@@ -3184,7 +3333,7 @@ async function aiTurn(pl){
   }
   if(!fb){ // last resort: any archer shot
     for(const a of shuffle(mine.filter(x=>x.t==='A'))){const tg=archerTargets(a);if(tg.length){S.shots++;await doShot(a,tg[0]);return}}
-    log(pnc(pl)+' AI has no legal move.');return}
+    log(pnc(pl)+' Computer has no legal move.');return}
   const q=fb.q;
   if(fb.kind==='atk'){S.attacks++;await doMove(q,fb.k>>4,fb.k&15,true,fb.eff,fb.rc);return}
   if(q.pr===(fb.k>>4)&&q.pc===(fb.k&15))S.shuffle++;S.moves++;
@@ -3852,6 +4001,19 @@ function draw(){
     }
     if(T.shoot)for(const t of T.shoot)if(!(T.reach&&T.reach.atk.has(key(t.p.r,t.p.c)))){const cx=t.p.c*CS+CS/2,cy=t.p.r*CS+CS/2;ctx.strokeStyle='#ff8a1a';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,20,0,7);ctx.stroke();ctx.beginPath();for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){ctx.moveTo(cx+dx*13,cy+dy*13);ctx.lineTo(cx+dx*23,cy+dy*23)}ctx.stroke();}
     if(T.sel){ctx.strokeStyle='#ff0';ctx.lineWidth=3;ctx.strokeRect(T.sel.c*CS+1,T.sel.r*CS+1,CS-2,CS-2)}
+    if(G.pendingAct&&T.sel&&G.pendingAct.selId===T.sel.id){
+      const pa=G.pendingAct,sx=T.sel.c*CS+CS/2,sy=T.sel.r*CS+CS/2,tx=pa.c*CS+CS/2,ty=pa.r*CS+CS/2;
+      ctx.save();
+      ctx.strokeStyle=pa.kind==='move'?'#ffe866':'#ff4d6d';ctx.lineWidth=3;ctx.setLineDash([6,4]);
+      ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=pa.kind==='move'?'rgba(255,232,102,0.34)':'rgba(255,60,90,0.4)';
+      ctx.fillRect(pa.c*CS+2,pa.r*CS+2,CS-4,CS-4);
+      ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeRect(pa.c*CS+2,pa.r*CS+2,CS-4,CS-4);
+      ctx.fillStyle='rgba(12,14,22,0.9)';ctx.fillRect(pa.c*CS-8,pa.r*CS-15,CS+16,14);
+      ctx.fillStyle='#ffe866';ctx.font='bold 9px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('TAP AGAIN',tx,pa.r*CS-8);
+      ctx.restore();
+    }
   }
   // Active player's quadrant: clean glowing white border (reads on every Quadrant)
   if(G.cur!==null&&!G.over&&QO[G.cur]){
@@ -3981,6 +4143,7 @@ function modText(p){
   let e=Math.max(1,base+mod);if(p.t==='T')e=Math.min(3+rw(p),e);const eff=String(e);
   return 'Move '+base+' ('+die+'). Modifiers: '+out.join('; ')+'. Effective movement: '+eff;
 }
+/* minimap hook is in render() */
 function pinfo(p){
   const ty=tyP(p),gb=guardBonus(p,[p.r,p.c]);
   return '<b>'+pname(p)+'</b> at ('+p.r+','+p.c+')<br>'+modText(p)+'<br>Health '+p.hp+'/'+maxHp(p)+', Armor '+p.arm+'/'+maxArm(p)+(gb[1]?' (+'+gb[1]+')':'')+', Attack '+(ty.atk+gb[0])+(p.t==='X'?' - Beast (stays in its quad, strikes first at home; never harms Kings)':'')+'<br>Combat Special: '+(p.specUsed?'USED (1 per game)':'ready (1 per game)')+jewelInfo(p);
@@ -3995,13 +4158,14 @@ function jewelInfo(p){
   return s;
 }
 function render(){
+  try{if(window.__phCam)window.__phCam.drawMini()}catch(e){}
   if(!G)return;
   draw();
   const cur=G.cur;
   const hdrEl=$('hdr');
   if(G.over){hdrEl.innerHTML='Game over';hdrEl.style.background='';hdrEl.style.borderLeft='';hdrEl.style.padding=''}
   else if(cur===null){hdrEl.innerHTML='Setting up...';hdrEl.style.background='';hdrEl.style.borderLeft='';hdrEl.style.padding=''}
-  else{const tc=tcol(cur);hdrEl.innerHTML='&#9654; TURN: <span style="color:'+tc+'">'+pnc(cur)+'</span> <span style="font-size:15px;opacity:.85">('+(G.players[cur].human?'Your Turn':'AI')+')</span>';hdrEl.style.background='rgba(255,255,255,.08)';hdrEl.style.borderLeft='6px solid '+tc;hdrEl.style.padding='6px 10px';hdrEl.style.borderRadius='6px'}
+  else{const tc=tcol(cur);hdrEl.innerHTML='&#9654; TURN: <span style="color:'+tc+'">'+pnc(cur)+'</span> <span style="font-size:15px;opacity:.85">('+(G.players[cur].human?'Your Turn':'Computer')+')</span>';hdrEl.style.background='rgba(255,255,255,.08)';hdrEl.style.borderLeft='6px solid '+tc;hdrEl.style.padding='6px 10px';hdrEl.style.borderRadius='6px'}
   $('dice').textContent='Dice: '+G.dice;
   try{gmHud()}catch(e){}
   const T=G.turn,fw=!!G.fightWait;
@@ -4035,7 +4199,7 @@ function legend(){
    +'<br><span class="sw" style="background:rgb(215,185,135)"></span>Neutral center &nbsp; <span class="sw" style="background:#222"></span>Blocked &nbsp; H = home-only square &nbsp; Pieces: character portraits; pip = role (K/G/A/P/T, M = Beast); gold ring + crown = King; red ring = Beast; &#128142; = King Jewel (mini gem on a piece = it carries that Jewel; gold aura + star on a King = Super READY); bar and number = health';
 }
 const _render=render;render=function(){_render();if(G&&!G._lg){G._lg=1;legend()}if(G){sideFromState();updSide()}};
-cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect();onCell(Math.floor((e.clientY-b.top)/b.height*N),Math.floor((e.clientX-b.left)/b.width*N))});
+cv.addEventListener('click',e=>{if(window.__phSuppressClick&&window.__phSuppressClick())return;const b=cv.getBoundingClientRect();onCell(Math.floor((e.clientY-b.top)/b.height*N),Math.floor((e.clientX-b.left)/b.width*N))});
 function tipFaction(p){return p.t==='X'?'Beast of '+pnc(p.quad)+' quad':'Faction: '+pnc(p.owner)}
 cv.addEventListener('mousemove',e=>{if(!G)return;const b=cv.getBoundingClientRect();const r=Math.floor((e.clientY-b.top)/b.height*N),c=Math.floor((e.clientX-b.left)/b.width*N);const p=inb(r,c)?pieceAt(r,c):null;
   const tip=$('tip');
@@ -4068,7 +4232,7 @@ window.__q={G:()=>G,hasAnyAction,superVictims,doSuper,warp,shiftGate,toast,mvDef
 $('bShoot').onclick=onShoot;$('bMove').onclick=onMoveMode;$('bMagic').onclick=onMagic;$('bEnd').onclick=onEnd;
 $('bNew').onclick=()=>{GEN++;$('setup').style.display='flex'};
 $('na').onchange=seatRows;seatRows();try{initCustomQuadrantUI()}catch(e){}try{$('qtSetup').innerHTML=qtTableHTML()}catch(e){}
-$('bStart').onclick=()=>{unlockAudio();try{playQuadrantVoice()}catch(e){}setTimeout(()=>{try{snd('start')}catch(e){}},1000);SETUP_MODE=($('gmode')&&$('gmode').value)||'standard';newGame(SEATS[parseInt($('na').value)].map(q=>({q,human:$('seat'+q).value==='h'})))};
+$('bStart').onclick=()=>{if(!syncFactionSelects())return;unlockAudio();try{playQuadrantVoice()}catch(e){}setTimeout(()=>{try{snd('start')}catch(e){}},1000);SETUP_MODE=($('gmode')&&$('gmode').value)||'standard';newGame(SEATS[parseInt($('na').value)].map(q=>({q,human:$('seat'+q).value==='h',faction:($('fact'+q)&&$('fact'+q).value)||''})))};
 function modeNote(){const m=($('gmode')&&$('gmode').value)||'standard';let t=GAME_MODES[m].d;if(m==='survival'){const n=parseInt($('na').value);const any=SEATS[n].some(q=>{const e=$('seat'+q);return e&&e.value==='h'});if(!any)t+=' No human seat selected: the first seat will play as the human.'}const el=$('modeNote');if(el)el.textContent=m==='standard'?'':t}
 if($('gmode')){$('gmode').onchange=modeNote;$('na').addEventListener('change',modeNote);$('seats').addEventListener('change',modeNote);modeNote()}
 $('cFast').onchange=()=>{if(G)G.fast=$('cFast').checked;$('sFast').checked=$('cFast').checked};
@@ -4087,7 +4251,7 @@ function buildPanels(){
     const el=$('fp'+q);if(!el)continue;
     const terr=G.tn[q],act=!!(G.players[q]&&G.players[q].active),nb=G.pieces.filter(p=>p.t==='X'&&p.quad===q).length;
     el.style.setProperty('--fc','rgb('+TERR[terr]+')');el.className='fpan';el.title=FACT[terr]+' ('+qtTerrName(terr)+') - '+qtSummary(terr); // v0.40 Quadrant traits tooltip
-    let h='<div class="fhd"><i></i><span class="fnm">'+esc(act?FACT[terr]:terr.charAt(0).toUpperCase()+terr.slice(1)+' Wilds')+'</span><span class="fpos">'+CORNER_NAMES[q]+'</span>'+(act?'<span class="fsty'+(G.players[q].human?' hum':'')+'" title="'+esc(G.players[q].human?'Human player':(G.players[q].style?'AI \u00b7 '+G.players[q].style+' \u2014 '+AI_DESC[G.players[q].style]:'AI'))+'">'+(G.players[q].human?'Human':'AI'+(G.players[q].style?' \u00b7 '+G.players[q].style:''))+'</span>':'')+'<span class="fbst">';
+    let h='<div class="fhd"><i></i><span class="fnm">'+esc(act?FACT[terr]:terr.charAt(0).toUpperCase()+terr.slice(1)+' Wilds')+'</span><span class="fpos">'+CORNER_NAMES[q]+'</span>'+(act?'<span class="fsty'+(G.players[q].human?' hum':'')+'" title="'+esc(G.players[q].human?'Human player':(G.players[q].style?'Computer \u00b7 '+G.players[q].style+' \u2014 '+AI_DESC[G.players[q].style]:'Computer'))+'">'+(G.players[q].human?'Human':'Computer'+(G.players[q].style?' \u00b7 '+G.players[q].style:''))+'</span>':'')+'<span class="fbst">';
     for(let i=0;i<nb;i++)h+='<div class="slot bslot" data-k="X"><img alt=""></div>';
     h+='</span></div><div class="tray">';
     if(act)h+=TRAY.map(t=>'<div class="slot" data-k="'+t+'"><img alt=""></div>').join('');
@@ -4599,6 +4763,7 @@ function tween(ms,fn){ // frame-driven, abort-safe; a timer backstop keeps the g
     requestAnimationFrame(step);setTimeout(fin,ms+90)}));
 }
 function animateMove(p,fr,fc,tr,tc,keep){
+  try{if(window.__phCam&&G&&(!G.players[p.owner]||!G.players[p.owner].human))window.__phCam.focusMove(fr,fc,tr,tc)}catch(e){}
   if(!G||!p)return Promise.resolve();
   const [x0,y0]=p._vx!=null?[p._vx,p._vy]:cellC(fr,fc),[x1,y1]=cellC(tr,tc);
   return animPx(p,x0,y0,x1,y1,Math.max(1,Math.abs(tr-fr),Math.abs(tc-fc)),keep);
@@ -5048,7 +5213,7 @@ const SLIDES=[
  {h:'Jewels, Relics &amp; Portals',b:['Grab <b>your faction\'s Jewel</b> from the center pedestals and bring it next to your <b>King</b> to unlock a one-time <b>&#9889; King Super</b> that blasts enemies in your quadrant.','Step on a glowing colored <b>Warp Gate</b> to jump across the board. If an enemy stands on the other gate, you fight it there as if you attacked it directly.','Uncover hidden <b>+1 ATK</b> and <b>+1 DEF Relics</b> in each quadrant.']},
  {h:'Beasts',b:['A roaming <b>Beast</b> guards each quadrant.','Beasts never harm Kings, never enter the center neutral zone, and leave their home army alone unless provoked.','Attack one from across a quadrant line and it <b>can cross over to hunt you down!</b>']},
  {h:'Quadrant Traits &amp; Matchups',b:['Every Quadrant has an <b>element</b>, a home <b>Quadrant Trait</b>, and a <b>strong matchup</b> in one other Quadrant.','Traits count in <b>2D melee battles</b> and <b>Range Troop shots</b>, based on the Quadrant of the square being fought over. The center neutral zone gives none.','', qtTableHTML()]},
- {h:'Game Modes',b:['<b>Standard</b>: classic Quadrant rules.','<b>Survival Mode</b>: every AI army allies against you and pushes straight for your <b>King</b>. There is no round limit: <b>defeat every AI King</b> to win. If every human King falls, the survival is over.','<b>Capture the Flag</b>: each army has a <b>Flag</b> on its home King square. Step on an enemy Flag to carry it, and bring it back to your own home Flag square to win. If a carrier falls, the Flag drops there; the owner stepping on its dropped Flag sends it home.','<b>King of the Hill</b>: keep any army piece in the center zone, with no enemy army piece there, for <b>3 turns</b> in a row to win.','Pick a mode on the setup screen. The badge next to the turn display shows the active mode.']},
+ {h:'Game Modes',b:['<b>Standard</b>: classic Quadrant rules.','<b>Survival Mode</b>: every Computer army allies against you and pushes straight for your <b>King</b>. There is no round limit: <b>defeat every Computer King</b> to win. If every human King falls, the survival is over.','<b>Capture the Flag</b>: each army has a <b>Flag</b> on its home King square. Step on an enemy Flag to carry it, and bring it back to your own home Flag square to win. If a carrier falls, the Flag drops there; the owner stepping on its dropped Flag sends it home.','<b>King of the Hill</b>: keep any army piece in the center zone, with no enemy army piece there, for <b>3 turns</b> in a row to win.','Pick a mode on the setup screen. The badge next to the turn display shows the active mode.']},
 ];
 let cur=0,lastFocus=null;
 const $=id=>document.getElementById(id);
@@ -5127,11 +5292,12 @@ window.__tutorial={open:openTut,close:closeTut,show:show,get step(){return cur},
     const padH=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
     const gap=parseFloat(cs.columnGap||cs.gap)||0;
     const availH=window.innerHeight-(top?top.offsetHeight:0)-padV-2;
+    const isPh=document.body.classList.contains('phone-mode');
     let sides=0;
-    for(const id of ['sideL','sideR']){const e=$(id);if(e&&getComputedStyle(e).display!=='none')sides+=e.offsetWidth}
-    const cols=getComputedStyle(wr).gridTemplateColumns.split(' ').length;
+    if(!isPh){for(const id of ['sideL','sideR']){const e=$(id);if(e&&getComputedStyle(e).display!=='none')sides+=e.offsetWidth}}
+    const cols=isPh?1:getComputedStyle(wr).gridTemplateColumns.split(' ').length;
     const availW=window.innerWidth-sides-padH-gap*Math.max(0,cols-1)-2;
-    const bs=Math.max(240,Math.floor(Math.min(availH/1.0344,availW,1500))); // #left has margin-top .0344*bs
+    const bs=isPh?Math.max(220,Math.floor(Math.min(availH,availW))):Math.max(240,Math.floor(Math.min(availH/1.0344,availW,1500)));
     if(bs!==lastBs){lastBs=bs;L.style.setProperty('--bs',bs+'px')}
   }
   function scheduleFit(){
@@ -5154,4 +5320,329 @@ window.__tutorial={open:openTut,close:closeTut,show:show,get step(){return cur},
   try{new MutationObserver(scheduleFit).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}
   scheduleFit();setTimeout(scheduleFit,80);setTimeout(scheduleFit,400);
 })();
+
+/* ===== v0.54: Phone Mode (layout, drawers, long-press stat sheet, two-tap confirm, auto-camera + minimap) ===== */
+(function(){
+  const QS_PHONE = /[?&]phone=1\b/.test(location.search);
+  const QS_DESKTOP = /[?&]phone=0\b/.test(location.search);
+  function isPhoneViewport(){
+    if(QS_PHONE) return true;
+    if(QS_DESKTOP) return false;
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const minDim = Math.min(window.innerWidth, window.innerHeight);
+    return (coarse && minDim <= 900) || window.innerWidth <= 860 || (coarse && window.innerHeight <= 540);
+  }
+  function updatePhoneMode(){
+    const on = isPhoneViewport();
+    const portrait = window.innerHeight > window.innerWidth;
+    document.body.classList.toggle('phone-mode', on);
+    document.body.classList.toggle('phone-portrait', on && portrait);
+    if(!on){ closeDrawers(); closeStatSheet(); phCam.reset(false); }
+    else { phCam.apply(false); }
+    if(typeof window.quadrantFitViewport === 'function') window.quadrantFitViewport();
+  }
+  window.__setPhoneMode = function(on){
+    document.body.classList.toggle('phone-mode', !!on);
+    document.body.classList.toggle('phone-portrait', !!on && window.innerHeight > window.innerWidth);
+    if(!on){ closeDrawers(); closeStatSheet(); phCam.reset(false); }
+    else { phCam.apply(false); }
+    if(typeof window.quadrantFitViewport === 'function') window.quadrantFitViewport();
+  };
+
+  // Portrait hint dismiss
+  const hint = $('phRotateHint'), hintX = $('phRotateX');
+  if(hint && hintX) hintX.onclick = () => hint.classList.add('dismissed');
+
+  // Slide-out drawers (#sideL, #sideR)
+  const sideL = $('sideL'), sideR = $('sideR'), dBack = $('phDrawerBack');
+  const tabL = $('phTabL'), tabR = $('phTabR');
+  function closeDrawers(){
+    if(sideL) sideL.classList.remove('drawer-open');
+    if(sideR) sideR.classList.remove('drawer-open');
+    if(dBack) dBack.classList.remove('open');
+  }
+  function openDrawer(which){
+    closeDrawers();
+    if(which === 'L' && sideL){ sideL.classList.add('drawer-open'); if(dBack) dBack.classList.add('open'); }
+    if(which === 'R' && sideR){ sideR.classList.add('drawer-open'); if(dBack) dBack.classList.add('open'); }
+  }
+  if(tabL) tabL.onclick = () => sideL && sideL.classList.contains('drawer-open') ? closeDrawers() : openDrawer('L');
+  if(tabR) tabR.onclick = () => sideR && sideR.classList.contains('drawer-open') ? closeDrawers() : openDrawer('R');
+  if(dBack) dBack.onclick = closeDrawers;
+
+  // Edge swipe to open/close drawers
+  let edgeSwipe = null;
+  document.addEventListener('touchstart', e => {
+    if(!document.body.classList.contains('phone-mode') || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if(t.clientX <= 22) edgeSwipe = { side:'L', x:t.clientX, y:t.clientY, mode:'open' };
+    else if(t.clientX >= window.innerWidth - 22) edgeSwipe = { side:'R', x:t.clientX, y:t.clientY, mode:'open' };
+    else if(sideL && sideL.classList.contains('drawer-open')) edgeSwipe = { side:'L', x:t.clientX, y:t.clientY, mode:'close' };
+    else if(sideR && sideR.classList.contains('drawer-open')) edgeSwipe = { side:'R', x:t.clientX, y:t.clientY, mode:'close' };
+    else edgeSwipe = null;
+  }, { passive:true });
+  document.addEventListener('touchend', e => {
+    if(!edgeSwipe || !e.changedTouches.length) return;
+    const t = e.changedTouches[0], dx = t.clientX - edgeSwipe.x, dy = Math.abs(t.clientY - edgeSwipe.y);
+    if(dy < 60){
+      if(edgeSwipe.mode === 'open' && edgeSwipe.side === 'L' && dx > 42) openDrawer('L');
+      else if(edgeSwipe.mode === 'open' && edgeSwipe.side === 'R' && dx < -42) openDrawer('R');
+      else if(edgeSwipe.mode === 'close' && edgeSwipe.side === 'L' && dx < -48) closeDrawers();
+      else if(edgeSwipe.mode === 'close' && edgeSwipe.side === 'R' && dx > 48) closeDrawers();
+    }
+    edgeSwipe = null;
+  }, { passive:true });
+
+  // Long-press stat card bottom sheet
+  const sheet = $('phStatSheet'), sBack = $('phSheetBack');
+  function closeStatSheet(){
+    if(sheet) sheet.classList.remove('open');
+    if(sBack) sBack.classList.remove('open');
+  }
+  function openStatSheet(p){
+    if(!sheet || !p || !G) return;
+    const tr = p.t === 'X' ? G.tn[p.quad] : G.tn[p.owner];
+    const k = tr + ':' + p.t;
+    const imgSrc = (typeof cardUrl === 'function' && cardUrl(k)) || (typeof cutSrc === 'function' && cutSrc(k)) || '';
+    const st = typeof liveStats === 'function' ? liveStats(p) : null;
+    const hp = p.hp + '/' + maxHp(p);
+    const arm = p.arm + '/' + maxArm(p);
+    const atk = (st && (st.live != null ? st.live : st.atk)) || baseAtk(p);
+    const mv = (st && st.mv != null) ? st.mv : (typeof effMove === 'function' ? effMove(p) : tyP(p).mv);
+    const ownerLbl = p.t === 'X' ? 'Wild / Home Beast' : (FACT[tr] + ' (' + (G.players[p.owner] && G.players[p.owner].human ? 'Human' : 'Computer') + ')');
+    const extras = [];
+    if(p.atkRelic) extras.push('Attack Relic +' + p.atkRelic);
+    if(p.defRelic) extras.push('Defense Relic +' + p.defRelic);
+    if(p.carry != null && p.carry >= 0) extras.push('Carrying ' + jewelName(G.jewels[p.carry].f));
+    if(p.rw) extras.push('Beast Slayer +' + p.rw);
+    if(p.specUsed) extras.push('Special used');
+    sheet.innerHTML =
+      '<div class="phs-top"><div class="phs-title">' + esc(pname(p)) + '</div><button class="phs-close" id="phsClose" type="button" aria-label="Close">&times;</button></div>' +
+      '<div class="phs-body">' +
+        (imgSrc ? '<img class="phs-img" src="' + imgSrc + '" alt="">' : '') +
+        '<div class="phs-stats">' +
+          '<div class="phs-stat"><span class="k">Faction</span><span class="v" style="font-size:13px">' + esc(ownerLbl) + '</span></div>' +
+          '<div class="phs-stat"><span class="k">Health</span><span class="v" style="color:#6f6">' + esc(hp) + '</span></div>' +
+          '<div class="phs-stat"><span class="k">Armor</span><span class="v" style="color:#9cf">' + esc(arm) + '</span></div>' +
+          '<div class="phs-stat"><span class="k">Attack / Move</span><span class="v">' + esc(atk + ' ATK · ' + mv + ' MV') + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="phs-note">' + esc(pinfo(p)) + (extras.length ? ' · ' + esc(extras.join(', ')) : '') + '</div>';
+    sheet.classList.add('open');
+    if(sBack) sBack.classList.add('open');
+    const cx = $('phsClose'); if(cx) cx.onclick = closeStatSheet;
+    if(typeof showSide === 'function') showSide(p);
+  }
+  if(sBack) sBack.onclick = closeStatSheet;
+
+  // Smart Phone Camera + Minimap
+  const camEl = $('boardCam'), miniCv = $('phMini'), miniCtx = miniCv ? miniCv.getContext('2d') : null;
+  const phCam = {
+    z: 1, x: 0, y: 0, // x,y in normalized [0..1] board coords of top-left viewport corner
+    clamp(){
+      this.z = Math.max(1, Math.min(2.4, this.z));
+      const maxOff = Math.max(0, 1 - 1 / this.z);
+      this.x = Math.max(0, Math.min(maxOff, this.x));
+      this.y = Math.max(0, Math.min(maxOff, this.y));
+    },
+    apply(anim){
+      if(!camEl) return;
+      if(!document.body.classList.contains('phone-mode')){
+        camEl.classList.remove('cam-anim');
+        camEl.style.transform = '';
+        return;
+      }
+      this.clamp();
+      camEl.classList.toggle('cam-anim', !!anim);
+      const tx = (-this.x * 100 * this.z).toFixed(3);
+      const ty = (-this.y * 100 * this.z).toFixed(3);
+      camEl.style.transform = this.z <= 1.001 ? 'none' : 'translate(' + tx + '%,' + ty + '%) scale(' + this.z.toFixed(4) + ')';
+      this.drawMini();
+    },
+    reset(anim){ this.z = 1; this.x = 0; this.y = 0; this.apply(anim !== false); },
+    focusBox(r0, c0, r1, c1, minZ, maxZ){
+      if(!document.body.classList.contains('phone-mode')) return;
+      const pad = 1;
+      const br0 = Math.max(0, r0 - pad), bc0 = Math.max(0, c0 - pad);
+      const br1 = Math.min(N - 1, r1 + pad), bc1 = Math.min(N - 1, c1 + pad);
+      const span = Math.max(br1 - br0 + 1, bc1 - bc0 + 1, 6);
+      this.z = Math.max(minZ || 1, Math.min(maxZ || 2.05, N / span));
+      const cr = (br0 + br1 + 1) / (2 * N), cc = (bc0 + bc1 + 1) / (2 * N);
+      this.x = cc - 0.5 / this.z;
+      this.y = cr - 0.5 / this.z;
+      this.apply(true);
+    },
+    focusQuad(q){
+      if(q == null || q < 0 || q > 3) return this.reset(true);
+      const boxes = [[0,0,9,9],[0,6,9,15],[6,6,15,15],[6,0,15,9]];
+      const b = boxes[q];
+      this.focusBox(b[0], b[1], b[2], b[3], 1.45, 1.65);
+    },
+    focusSelection(sel, T){
+      if(!sel || !T) return;
+      let r0 = sel.r, r1 = sel.r, c0 = sel.c, c1 = sel.c;
+      const add = (r, c) => { if(r<r0)r0=r; if(r>r1)r1=r; if(c<c0)c0=c; if(c>c1)c1=c; };
+      if(T.reach){
+        for(const [k] of T.reach.moves) add(k >> 4, k & 15);
+        for(const [k] of T.reach.atk) add(k >> 4, k & 15);
+      }
+      if(T.shoot) for(const t of T.shoot) add(t.p.r, t.p.c);
+      this.focusBox(r0, c0, r1, c1, 1.0, 2.05);
+    },
+    focusMove(fr, fc, tr, tc){
+      if(!document.body.classList.contains('phone-mode') || (G && G.fast)) return;
+      this.focusBox(Math.min(fr, tr), Math.min(fc, tc), Math.max(fr, tr), Math.max(fc, tc), 1.35, 1.85);
+    },
+    panToNorm(nx, ny){
+      this.x = nx - 0.5 / this.z;
+      this.y = ny - 0.5 / this.z;
+      this.apply(false);
+    },
+    drawMini(){
+      if(!miniCtx || !G || !document.body.classList.contains('phone-mode')) return;
+      const w = miniCv.width, h = miniCv.height, s = w / N;
+      miniCtx.clearRect(0, 0, w, h);
+      const qxy = [[0,0],[w/2,0],[w/2,h/2],[0,h/2]];
+      for(let q=0;q<4;q++){
+        miniCtx.fillStyle = 'rgba(' + TERR[G.tn[q]].join(',') + ',0.78)';
+        miniCtx.fillRect(qxy[q][0], qxy[q][1], w/2, h/2);
+      }
+      miniCtx.fillStyle = 'rgba(205,170,115,0.85)';
+      miniCtx.fillRect(6*s, 6*s, 4*s, 4*s);
+      for(const p of G.pieces){
+        miniCtx.fillStyle = p.t === 'X' ? '#ff6' : (p.owner === G.cur ? '#fff' : '#111');
+        miniCtx.fillRect(p.c*s + 0.5, p.r*s + 0.5, Math.max(2.5, s - 1), Math.max(2.5, s - 1));
+      }
+      // Camera viewport box
+      const vx = this.x * w, vy = this.y * h, vw = w / this.z, vh = h / this.z;
+      miniCtx.strokeStyle = '#fff';
+      miniCtx.lineWidth = 2;
+      miniCtx.strokeRect(vx + 1, vy + 1, Math.max(4, vw - 2), Math.max(4, vh - 2));
+    }
+  };
+  window.__phCam = phCam;
+
+  const camResetBtn = $('phCamReset');
+  if(camResetBtn) camResetBtn.onclick = () => {
+    if(phCam.z > 1.05) phCam.reset(true);
+    else if(G && G.cur != null) phCam.focusQuad(G.cur);
+  };
+  if(miniCv){
+    const jump = e => {
+      const pt = e.touches ? e.touches[0] : e;
+      const b = miniCv.getBoundingClientRect();
+      const nx = Math.max(0, Math.min(1, (pt.clientX - b.left) / b.width));
+      const ny = Math.max(0, Math.min(1, (pt.clientY - b.top) / b.height));
+      if(phCam.z < 1.15) phCam.z = 1.55;
+      phCam.panToNorm(nx, ny);
+    };
+    miniCv.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); jump(e); }, { passive:false });
+    miniCv.addEventListener('touchmove', e => { e.preventDefault(); e.stopPropagation(); jump(e); }, { passive:false });
+    miniCv.addEventListener('click', e => { e.stopPropagation(); jump(e); });
+  }
+
+  // Touch gestures on #cv: long-press stat sheet, pinch zoom, drag pan, double-tap overview
+  let lpTimer = 0, lpFired = false, suppressClickUntil = 0;
+  let drag = null, pinch = null, lastTap = 0;
+  function cellAtClient(cx, cy){
+    const b = cv.getBoundingClientRect();
+    const r = Math.floor((cy - b.top) / b.height * N);
+    const c = Math.floor((cx - b.left) / b.width * N);
+    return (r >= 0 && r < N && c >= 0 && c < N) ? [r, c] : null;
+  }
+  cv.addEventListener('touchstart', e => {
+    if(!document.body.classList.contains('phone-mode')) return;
+    clearTimeout(lpTimer); lpFired = false;
+    if(e.touches.length === 2){
+      drag = null;
+      const a = e.touches[0], b = e.touches[1];
+      pinch = {
+        d0: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1,
+        z0: phCam.z, x0: phCam.x, y0: phCam.y
+      };
+      return;
+    }
+    if(e.touches.length === 1){
+      pinch = null;
+      const t = e.touches[0];
+      drag = { x0: t.clientX, y0: t.clientY, cx0: phCam.x, cy0: phCam.y, moved: false };
+      const cell = cellAtClient(t.clientX, t.clientY);
+      if(cell && G){
+        const p = pieceAt(cell[0], cell[1]);
+        if(p){
+          lpTimer = setTimeout(() => {
+            lpFired = true;
+            suppressClickUntil = performance.now() + 450;
+            try{ if(navigator.vibrate) navigator.vibrate(18); }catch(_){}
+            openStatSheet(p);
+          }, 380);
+        }
+      }
+    }
+  }, { passive:true });
+  cv.addEventListener('touchmove', e => {
+    if(!document.body.classList.contains('phone-mode')) return;
+    if(e.touches.length === 2 && pinch){
+      e.preventDefault();
+      clearTimeout(lpTimer);
+      const a = e.touches[0], b = e.touches[1];
+      const d = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+      const nz = Math.max(1, Math.min(2.4, pinch.z0 * (d / pinch.d0)));
+      const midX = pinch.x0 + 0.5 / pinch.z0, midY = pinch.y0 + 0.5 / pinch.z0;
+      phCam.z = nz;
+      phCam.x = midX - 0.5 / nz;
+      phCam.y = midY - 0.5 / nz;
+      phCam.apply(false);
+      suppressClickUntil = performance.now() + 350;
+      return;
+    }
+    if(e.touches.length === 1 && drag){
+      const t = e.touches[0], dx = t.clientX - drag.x0, dy = t.clientY - drag.y0;
+      if(Math.hypot(dx, dy) > 12){
+        clearTimeout(lpTimer);
+        if(phCam.z > 1.02){
+          e.preventDefault();
+          drag.moved = true;
+          const bw = $('left').clientWidth || 320;
+          phCam.x = drag.cx0 - dx / (bw * phCam.z);
+          phCam.y = drag.cy0 - dy / (bw * phCam.z);
+          phCam.apply(false);
+          suppressClickUntil = performance.now() + 350;
+        }
+      }
+    }
+  }, { passive:false });
+  cv.addEventListener('touchend', e => {
+    clearTimeout(lpTimer);
+    if(!document.body.classList.contains('phone-mode')) return;
+    if(e.touches.length < 2) pinch = null;
+    if(e.touches.length === 0){
+      const wasMoved = drag && drag.moved;
+      drag = null;
+      if(!lpFired && !wasMoved && e.changedTouches.length === 1){
+        const now = performance.now();
+        const t = e.changedTouches[0];
+        const cell = cellAtClient(t.clientX, t.clientY);
+        const onTarget = cell && G && G.turn && G.turn.sel && (
+          (G.turn.reach && (G.turn.reach.moves.has(key(cell[0],cell[1])) || G.turn.reach.atk.has(key(cell[0],cell[1])))) ||
+          (G.turn.shoot && G.turn.shoot.some(s => s.p.r === cell[0] && s.p.c === cell[1]))
+        );
+        if(!onTarget && now - lastTap < 300){
+          suppressClickUntil = now + 350;
+          if(phCam.z > 1.05) phCam.reset(true);
+          else if(G && G.cur != null) phCam.focusQuad(G.cur);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+        }
+      }
+    }
+  }, { passive:true });
+  window.__phSuppressClick = () => performance.now() < suppressClickUntil;
+
+  addEventListener('resize', updatePhoneMode);
+  addEventListener('orientationchange', () => setTimeout(updatePhoneMode, 120));
+  updatePhoneMode();
+})();
+
 </script></body></html>
