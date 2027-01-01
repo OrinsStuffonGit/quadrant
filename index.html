@@ -4,7 +4,7 @@
   Author / Creator: Orin Wells
   Copyright (c) 2026 Orin Wells. Free to play, noncommercial use only. All commercial rights reserved.
   Provenance: original work created for Orin Wells's Quadrant project. All embedded artwork and audio carry hidden
-  ownership metadata (XMP in WebP/JPEG, ID3v2 in MP3). Build v0.53.
+  ownership metadata (XMP in WebP/JPEG, ID3v2 in MP3). Build v0.55.
 -->
 <html><head><meta charset="utf-8"><title>Quadrant</title>
 <style>
@@ -171,7 +171,9 @@ body.showlog #right{display:flex!important}body.showlog #sideR{width:440px}body.
 .scard .shd{font:700 14px Georgia,serif;letter-spacing:4px;color:#e8c66a;text-transform:uppercase;border-bottom:1px solid rgba(232,198,106,.35);padding-bottom:7px;width:100%;text-align:center}
 .scard .srow{display:flex;align-items:center;gap:12px;font:600 18px Georgia,serif;color:#efe4c4}
 #seats{display:grid;grid-template-columns:1fr;gap:8px;width:100%;font-size:17px!important}
-#seats>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 12px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid rgba(232,198,106,.22);font:600 17px Georgia,serif;color:#e9dfc2;text-transform:capitalize}
+#seats>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid rgba(232,198,106,.22);font:600 16px Georgia,serif;color:#e9dfc2;text-transform:capitalize}
+#seats .seat-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#seats select.facksel{max-width:220px}
 #setup select{font:600 17px Georgia,serif;padding:4px 8px;border-radius:7px;background:#1b1f2c;color:#ffe9a8;border:1px solid #b8913d}
 .sfast{display:flex;align-items:center;gap:8px;font:600 16px Georgia,serif;color:#cfc4a4;cursor:pointer}
 .sfast input{width:18px;height:18px;accent-color:#d9a640}
@@ -539,7 +541,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
 #setupFit #kofiSupport:hover,#setupFit #kofiSupport:active{color:#ffe9a8}
 #setupFit #kofiSupport:focus-visible{outline:2px solid #ffe9a8;outline-offset:2px;border-radius:6px}
 </style></head><body>
-<div id="top"><div id="hdr">-</div><span id="modePill" style="display:none;font:700 12px Georgia,serif;color:#ffe9a8;border:1px solid #c9a24a;border-radius:12px;padding:2px 10px;background:rgba(10,12,20,.8);white-space:nowrap"></span><div id="ctl"><button id="bRoll" style="display:none">Roll</button><button id="bMove" style="display:none">Move</button><button id="bShoot" style="display:none">Shoot</button><button id="bSuper" style="display:none">&#9889; Super</button><button id="bMagic" style="display:none">King's Magic</button><button id="bEnd" style="display:none">No moves &mdash; End turn</button><button id="bNew">New game</button><label><input type="checkbox" id="cFast"> Fast AI</label><button id="bSnd">&#128266; Sound</button><button id="bLog" title="Show/hide the stats &amp; log panel (always tracked under the hood)">&#128220; Log</button></div></div>
+<div id="top"><div id="hdr">-</div><span id="modePill" style="display:none;font:700 12px Georgia,serif;color:#ffe9a8;border:1px solid #c9a24a;border-radius:12px;padding:2px 10px;background:rgba(10,12,20,.8);white-space:nowrap"></span><div id="ctl"><button id="bRoll" style="display:none">Roll</button><button id="bMove" style="display:none">Move</button><button id="bShoot" style="display:none">Shoot</button><button id="bSuper" style="display:none">&#9889; Super</button><button id="bMagic" style="display:none">King's Magic</button><button id="bEnd" style="display:none">No moves &mdash; End turn</button><button id="bNew">New game</button><label><input type="checkbox" id="cFast"> Fast Computer</label><button id="bSnd">&#128266; Sound</button><button id="bLog" title="Show/hide the stats &amp; log panel (always tracked under the hood)">&#128220; Log</button></div></div>
 <div id="wrap">
  <div class="side" id="sideL"><div class="fpan" id="fp0"></div><div class="fpan" id="fp3"></div></div>
  <div id="left" style="position:relative;flex:none">
@@ -577,7 +579,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
   <details><summary>Notes &amp; assumptions</summary>
    <ul style="margin:4px 0;padding-left:18px">
    <li>Beasts: Leviathan (ocean), Yeti (tundra), Wendigo (jungle), Chupacabra (desert), Gargoyle (mountains), Sasquatch (forest), Giant Cave Spider (cave), Bog Beast (swamp). Infantry: Squid, Polar Bear, Boa Constrictor, Scorpion, Billy Goat, Koala Bear, Bat, Snapping Turtle.</li>
-   <li>Stat cards: hover (or tap/select) any piece and its illustrated card + live colour-coded stats appear in its own quadrant&#39;s side block; acting and fighting pieces (human or AI) populate automatically. Click/tap a block to enlarge it (click anywhere, the x or Esc to close). Right-click is no longer used.</li>
+   <li>Stat cards: hover (or tap/select) any piece and its illustrated card + live colour-coded stats appear in its own quadrant&#39;s side block; acting and fighting pieces (human or Computer) populate automatically. Click/tap a block to enlarge it (click anywhere, the x or Esc to close). Right-click is no longer used.</li>
    <li>Combat Specials: each piece may use its Special only ONCE per game (spent after it is played in a 2D battle).</li>
    <li>Infantry gang-up: simplified. Each Infantry fights its own battle on its own turn.</li>
    <li>Beast melee: every melee attack on or by a Beast goes straight into the 2D 3-Beat Clash, like any other melee. Beasts never harm Kings.</li>
@@ -594,7 +596,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
    <li><b>v0.30:</b> Range Troop shots roll automatically (no click needed). Projectiles by Quadrant: Forest arrows, Jungle blowgun darts, Cave lobbed crystals, Desert sunfire arrows, Ocean coral harpoons, Tundra ice shards, Mountains thrown axes, Swamp poison globs.</li>
    <li>Ranged shot: one exchange. The Range Troop rolls its attack die (d4), the target rolls the same die, ties reroll. Range Troop higher: damage = attack, armor first then health. Target higher: blocked. The target never strikes back and the Range Troop is never repelled; it can only hit back on its own turn by landing on the Range Troop's square. Beasts shot at follow the same rule.</li>
    <li>Hover shows a piece's modifiers, base movement, die and effective movement where it stands.</li>
-   <li>Armies: choose 2, 3 or 4 armies in setup, and set each one to Human or AI (2 humans can play head to head). 2 armies sit in opposite corners (top-left and bottom-right); 3 armies use top-left, top-right and bottom-right.</li>
+   <li>Armies: choose 2, 3 or 4 armies in setup, and set each one to Human or Computer (2 humans can play head to head). 2 armies sit in opposite corners (top-left and bottom-right); 3 armies use top-left, top-right and bottom-right.</li>
    <li>Quads with no army get 3 of their home Beast (same stats). These roam randomly inside their quad but attack any army piece next to them, and strike first on home turf. Fallen Beasts stay fallen. Quads with an army keep their single predator.</li>
    <li>Battle screen: every battle and shot shows a side-by-side overlay (attacker left, defender right) with dice, a lunge, hit/block flash and damage numbers. Art is embedded for Atlantis and Dune Clans only; others show icon tokens. Use Battle Test on the start screen to try any matchup.</li>
    <li>No repel roll: clicking to attack in melee (Infantry, King's Guards, Cavalry, Range Troops in melee, Kings and Beasts) always opens the 2D battle. Only Range Troop ranged shots resolve on the board.</li>
@@ -627,7 +629,8 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
   <div class="srow">Game Mode <select id="gmode"><option value="standard" selected>Standard</option><option value="survival">Survival Mode</option><option value="ctf">Capture the Flag</option><option value="koth">King of the Hill</option></select></div>
   <div id="modeNote" style="font:600 13px Georgia,serif;color:#ffe9a8;max-width:420px;text-align:center"></div>
   <div id="seats"></div>
-  <label class="sfast"><input type="checkbox" id="sFast"> Fast AI turns</label>
+  <div id="seatErr" style="display:none;color:#ff8a8a;font:700 13px Georgia,serif;text-align:center;max-width:460px"></div>
+  <label class="sfast"><input type="checkbox" id="sFast"> Fast Computer turns</label>
   <details class="qtref"><summary>&#10070; Quadrant Traits &amp; Matchups &#10070;</summary><div id="qtSetup"></div></details>
   <div class="cqrow"><label class="cqbtn" for="cqFile">&#128194; Load Custom Quadrant (.json)</label><input type="file" id="cqFile" accept=".json,application/json" style="display:none"><span id="cqBadge" class="cqbadge">No custom Quadrants loaded</span></div>
   <div id="cqStatus"></div>
@@ -648,8 +651,8 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
  </div>
 </div>
 <div id="btpick"><div style="font-size:22px">Battle Test</div>
- <div class="row">Attacker (left): <select id="btAf"></select><select id="btAt"></select><select id="btAc"><option value="a">AI</option><option value="h">Human</option></select></div>
- <div class="row">Defender (right): <select id="btBf"></select><select id="btBt"></select><select id="btBc"><option value="a">AI</option><option value="h">Human</option></select></div>
+ <div class="row">Attacker (left): <select id="btAf"></select><select id="btAt"></select><select id="btAc"><option value="a">Computer</option><option value="h">Human</option></select></div>
+ <div class="row">Defender (right): <select id="btBf"></select><select id="btBt"></select><select id="btBc"><option value="a">Computer</option><option value="h">Human</option></select></div>
  <div class="row">Arena: <select id="btArena"><option value="auto">Auto (defender's home)</option><option value="ocean">Ocean</option><option value="tundra">Tundra</option><option value="jungle">Jungle</option><option value="desert">Desert</option><option value="mountains">Mountains</option><option value="forest">Forest</option><option value="cave">Cave</option><option value="swamp">Swamp</option><option value="lunar">Lunar</option><option value="clockwork">Clockwork</option><option value="prehistoric">Prehistoric</option><option value="center">Center plaza</option></select></div>
  <div class="row">Type: <select id="btMode"><option value="melee">Melee battle</option><option value="shot">Range Troop shot (attacker must be a Range Troop)</option></select></div>
  <div style="font-size:12px;color:#aaa">All 66 fighters have battle art. If either side is Human, you queue the 3-beat moves by hand.</div>
@@ -658,7 +661,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
  <div class="row" style="display:flex;gap:12px"><button id="btAgain" style="font-size:18px">Fight again</button> <button id="btBack" style="font-size:18px">Back</button></div></div>
 <div id="banner"></div>
 <script>
-const GAME_VER='v0.53';
+const GAME_VER='v0.55';
 /* Provenance / ownership signature (v0.42) */
 const QUADRANT_PROVENANCE=Object.freeze({project:'Quadrant Board Game',author:'Orin Wells',copyright:'Copyright (c) 2026 Orin Wells',license:'Free to play, noncommercial use only. All commercial rights reserved.',build:'v0.42',fingerprint:'QW-d9100f2587cfa625',taggedAssets:250});
 const TOP_PAD=22; // v0.29: version badge + top headroom (board units) for the piece overlay canvas
@@ -703,21 +706,69 @@ function log(s){G.log.push(s);const d=document.createElement('div');d.textConten
 
 const CORNER_NAMES=['top-left','top-right','bottom-right','bottom-left'];
 const SEATS={2:[0,2],3:[0,1,2],4:[0,1,2,3]}; // 2 armies sit in opposite corners
+function factionOptionsHTML(){
+  const keys=Object.keys(TERR);
+  return '<option value="">Random faction</option>'+keys.map(k=>{
+    const fn=FACT[k]||k;
+    const tn=k.charAt(0).toUpperCase()+k.slice(1);
+    return '<option value="'+k+'">'+fn+' ('+tn+')</option>';
+  }).join('');
+}
+function syncFactionSelects(){
+  const n=parseInt($('na').value),seats=SEATS[n]||[];
+  const picks={},counts={};
+  for(const q of seats){const fs=$('fact'+q);const v=fs?fs.value:'';picks[q]=v;if(v)counts[v]=(counts[v]||0)+1}
+  const dups=Object.keys(counts).filter(k=>counts[k]>1);
+  for(const q of seats){
+    const fs=$('fact'+q);if(!fs)continue;
+    for(const opt of fs.options){
+      if(!opt.value){opt.disabled=false;continue}
+      opt.disabled=Object.keys(picks).some(oq=>Number(oq)!==q&&picks[oq]===opt.value);
+    }
+  }
+  const err=$('seatErr'),btn=$('bStart');
+  if(dups.length){
+    const names=dups.map(k=>FACT[k]||k).join(', ');
+    if(err){err.textContent='Duplicate faction selected: '+names+'. Each army must use a different faction.';err.style.display='block'}
+    if(btn)btn.disabled=true;
+    return false;
+  }
+  if(err){err.textContent='';err.style.display='none'}
+  if(btn)btn.disabled=false;
+  return true;
+}
 function seatRows(){
+  const prevCtrl={},prevFact={};
+  [0,1,2,3].forEach(q=>{const s=$('seat'+q);if(s)prevCtrl[q]=s.value;const f=$('fact'+q);if(f)prevFact[q]=f.value});
   const n=parseInt($('na').value),box=$('seats');box.innerHTML='';
-  SEATS[n].forEach((q,i)=>{const d=document.createElement('div');d.textContent=CORNER_NAMES[q]+' army: ';
-    const sel=document.createElement('select');sel.id='seat'+q;sel.innerHTML='<option value="h">Human</option><option value="a">AI</option>';sel.value=i===0?'h':'a';
-    d.appendChild(sel);box.appendChild(d)});
+  const fHtml=factionOptionsHTML();
+  SEATS[n].forEach((q,i)=>{
+    const d=document.createElement('div');
+    const lbl=document.createElement('span');lbl.textContent=CORNER_NAMES[q]+' army:';
+    const ctrls=document.createElement('span');ctrls.className='seat-ctrls';
+    const sel=document.createElement('select');sel.id='seat'+q;sel.innerHTML='<option value="h">Human</option><option value="a">Computer</option>';
+    sel.value=prevCtrl[q]!=null?prevCtrl[q]:(i===0?'h':'a');
+    const fs=document.createElement('select');fs.id='fact'+q;fs.className='facksel';fs.title='Choose faction for this quadrant (no duplicates)';
+    fs.innerHTML=fHtml;
+    if(prevFact[q]&&TERR[prevFact[q]])fs.value=prevFact[q];
+    fs.onchange=syncFactionSelects;
+    ctrls.appendChild(sel);ctrls.appendChild(fs);
+    d.appendChild(lbl);d.appendChild(ctrls);box.appendChild(d);
+  });
+  syncFactionSelects();
 }
 function newGame(humans,armies){
   try{confettiStop()}catch(e){}
   try{dieCancel()}catch(e){}GEN++;PID=0;
   armies=armies||4;
-  let seats,humanOf={};
-  if(Array.isArray(humans)){seats=humans.map(x=>x.q);humans.forEach(x=>humanOf[x.q]=!!x.human)}
+  let seats,humanOf={},factionOf={};
+  if(Array.isArray(humans)){seats=humans.map(x=>x.q);humans.forEach(x=>{humanOf[x.q]=!!x.human;if(x.faction&&TERR[x.faction])factionOf[x.q]=x.faction})}
   else{seats=SEATS[armies];seats.forEach((q,i)=>humanOf[q]=i<humans)}
   const active=q=>seats.includes(q);
-  const tn=shuffle(Object.keys(TERR)).slice(0,4);
+  const usedFactions=new Set(),tn=[null,null,null,null];
+  for(const q of seats){const f=factionOf[q];if(f&&!usedFactions.has(f)){tn[q]=f;usedFactions.add(f)}}
+  const remFactions=shuffle(Object.keys(TERR).filter(k=>!usedFactions.has(k)));
+  let riF=0;for(let q=0;q<4;q++){if(!tn[q])tn[q]=remFactions[riF++]}
   G={gen:GEN,tn,blocked:new Set(),home:new Map(),pieces:[],players:[0,1,2,3].map(i=>({alive:active(i),human:!!humanOf[i],active:active(i)})),seats:seats.slice(),cur:null,turn:null,fight:null,busy:false,over:false,fast:$('cFast').checked,fightWait:null,turnDone:null,log:[],dice:'-',hover:null,starts:[],killed:[],campTurns:[0,0,0,0],gates:[],gateNext:0,aiStats:{moves:0,shuffle:0,warps:0,attacks:0,shots:0}};
   {const pool=shuffle(AI_STYLES);let si=0;for(const q of seats){const P0=G.players[q];P0.style=(!P0.human&&si<pool.length)?pool[si++]:null}}
   $('log').innerHTML='';$('banner').style.display='none';$('fight').style.display='none';
@@ -754,8 +805,8 @@ function newGame(humans,armies){
   if(G.mode==='ctf')log('Flags: '+G.flags.map(f=>flagName(f.f)+' at ('+f.r+','+f.c+')').join(', '));
   $('setup').style.display='none';
   log('King Jewels: '+G.jewels.map(j=>pnc(j.f)+' Jewel at ('+j.r+','+j.c+')').join(', '));
-  log('Corners: '+[0,1,2,3].map(q=>CORNER_NAMES[q]+': '+(active(q)?pnc(q)+(humanOf[q]?' [human]':' [AI]'):G.tn[q]+' - no army, 3 '+ANI[G.tn[q]][0]+'s')).join(', '));
-  log('AI playstyles: '+(seats.filter(q=>!humanOf[q]).map(q=>pnc(q)+' = '+G.players[q].style).join(', ')||'none'));
+  log('Corners: '+[0,1,2,3].map(q=>CORNER_NAMES[q]+': '+(active(q)?pnc(q)+(humanOf[q]?' [human]':' [Computer]'):G.tn[q]+' - no army, 3 '+ANI[G.tn[q]][0]+'s')).join(', '));
+  log('Computer playstyles: '+(seats.filter(q=>!humanOf[q]).map(q=>pnc(q)+' = '+G.players[q].style).join(', ')||'none'));
   render();
   loop(GEN).catch(e=>{if(e!=='abort')console.error(e)});
 }
@@ -970,7 +1021,7 @@ function qtTableHTML(){
 }
 
 /* ===== v0.40 Item 5: single-player Game Modes (Standard, Survival, Capture the Flag, King of the Hill) ===== */
-const GAME_MODES={standard:{n:'Standard',d:'Classic Quadrant rules.'},survival:{n:'Survival Mode',d:'All AI armies ally against you and push for your King. Defeat every AI King to win; the survival ends if every human King falls.'},ctf:{n:'Capture the Flag',d:'Capture an enemy Flag and carry it back to your own home Flag square to win.'},koth:{n:'King of the Hill',d:'Hold the center zone with any army piece for 3 turns in a row to win.'}};
+const GAME_MODES={standard:{n:'Standard',d:'Classic Quadrant rules.'},survival:{n:'Survival Mode',d:'All Computer armies ally against you and push for your King. Defeat every Computer King to win; the survival ends if every human King falls.'},ctf:{n:'Capture the Flag',d:'Capture an enemy Flag and carry it back to your own home Flag square to win.'},koth:{n:'King of the Hill',d:'Hold the center zone with any army piece for 3 turns in a row to win.'}};
 const KOTH_TURNS=3; // v0.43: Survival has no round limit
 let SETUP_MODE='standard';
 const gmMode=()=>(G&&G.mode)||'standard';
@@ -1049,13 +1100,13 @@ function survivalKingFallen(t,killer){
   }
   if(human)return; // other human Kings still stand: the survival continues
   const aiLeft=G.seats.some(q=>gmIsAIArmy(q)&&G.players[q].alive);
-  if(!aiLeft)modeWin(hs[0],(hs.length>1?'The human armies win! Every AI King is defeated':pnc(hs[0])+' wins! Every AI King is defeated'))
+  if(!aiLeft)modeWin(hs[0],(hs.length>1?'The human armies win! Every Computer King is defeated':pnc(hs[0])+' wins! Every Computer King is defeated'))
 }
 /* ---- HUD pill ---- */
 function gmHud(){
   const el=$('modePill');if(!el||!G)return;
   const m=gmMode();let txt='';
-  if(m==='survival'){const aiN=G.seats.filter(q=>gmIsAIArmy(q)&&G.players[q]&&G.players[q].alive).length;txt='SURVIVAL: Round '+(G.round||1)+' - AI Kings left: '+aiN}
+  if(m==='survival'){const aiN=G.seats.filter(q=>gmIsAIArmy(q)&&G.players[q]&&G.players[q].alive).length;txt='SURVIVAL: Round '+(G.round||1)+' - Computer Kings left: '+aiN}
   else if(m==='ctf'){const held=(G.flags||[]).filter(f=>f.by>=0).length,drop=(G.flags||[]).filter(f=>f.by<0&&!(f.r===f.hr&&f.c===f.hc)).length;txt='CAPTURE THE FLAG'+(held?' - '+held+' carried':'')+(drop?' - '+drop+' dropped':'')}
   else if(m==='koth'){const h=G.hill?G.hill.holder:-1;txt='KING OF THE HILL: '+(h>=0?pnc(h)+' '+G.hill.n+' / '+KOTH_TURNS:'center open')}
   else txt='STANDARD';
@@ -1280,7 +1331,7 @@ function renderItemIcon(spec,size){
   TPL_ITEM_CACHE[ck]=url;return url;
 }
 /* ---- setup screen: Load Custom Quadrant ---- */
-function refreshCustomBadge(){
+function refreshCustomBadge(){try{if($('seats')&&$('seats').children.length)seatRows()}catch(e){}
   const el=$('cqBadge');if(!el)return;const ids=Object.keys(CUSTOM_QUADRANTS);
   el.textContent=ids.length?'Custom Quadrants loaded: '+ids.map(id=>(CUSTOM_QUADRANTS[id].name||id)+' / '+FACT[id]).join(', ')+' (added to the random Quadrant pool)':'No custom Quadrants loaded';
   el.classList.toggle('on',ids.length>0);
@@ -2704,7 +2755,7 @@ async function loop(g){
       const pl=S[(fi+i)%S.length];if(!G.players[pl].alive)continue;
       if(G.fight||G.busy)log('!!! turn would start during a battle');
       G.cur=pl;G.act=null;render();
-      log(pnc(pl)+"'s turn ("+(G.players[pl].human?'human':'AI')+')');
+      log(pnc(pl)+"'s turn ("+(G.players[pl].human?'human':'Computer')+')');
       try{snd(G.players[pl].human?'turn':'turnai')}catch(e){}
       if(G.players[pl].human&&G.seats.filter(q=>G.players[q].human).length>=2)await turnBanner(pl);
       if(G.players[pl].human)await humanTurn(pl);else await aiTurn(pl);
@@ -3152,7 +3203,7 @@ async function aiTurn(pl){
       consider({v,kind:'move',p,k});
     }
   }
-  if(!best){log(pnc(pl)+' AI has no legal move.');return}
+  if(!best){log(pnc(pl)+' Computer has no legal move.');return}
   const p=best.p;
   let eff=effMove(p).eff,rc=null;
   if(best.kind!=='shot')rc=reachFor(p,eff);
@@ -3184,7 +3235,7 @@ async function aiTurn(pl){
   }
   if(!fb){ // last resort: any archer shot
     for(const a of shuffle(mine.filter(x=>x.t==='A'))){const tg=archerTargets(a);if(tg.length){S.shots++;await doShot(a,tg[0]);return}}
-    log(pnc(pl)+' AI has no legal move.');return}
+    log(pnc(pl)+' Computer has no legal move.');return}
   const q=fb.q;
   if(fb.kind==='atk'){S.attacks++;await doMove(q,fb.k>>4,fb.k&15,true,fb.eff,fb.rc);return}
   if(q.pr===(fb.k>>4)&&q.pc===(fb.k&15))S.shuffle++;S.moves++;
@@ -4001,7 +4052,7 @@ function render(){
   const hdrEl=$('hdr');
   if(G.over){hdrEl.innerHTML='Game over';hdrEl.style.background='';hdrEl.style.borderLeft='';hdrEl.style.padding=''}
   else if(cur===null){hdrEl.innerHTML='Setting up...';hdrEl.style.background='';hdrEl.style.borderLeft='';hdrEl.style.padding=''}
-  else{const tc=tcol(cur);hdrEl.innerHTML='&#9654; TURN: <span style="color:'+tc+'">'+pnc(cur)+'</span> <span style="font-size:15px;opacity:.85">('+(G.players[cur].human?'Your Turn':'AI')+')</span>';hdrEl.style.background='rgba(255,255,255,.08)';hdrEl.style.borderLeft='6px solid '+tc;hdrEl.style.padding='6px 10px';hdrEl.style.borderRadius='6px'}
+  else{const tc=tcol(cur);hdrEl.innerHTML='&#9654; TURN: <span style="color:'+tc+'">'+pnc(cur)+'</span> <span style="font-size:15px;opacity:.85">('+(G.players[cur].human?'Your Turn':'Computer')+')</span>';hdrEl.style.background='rgba(255,255,255,.08)';hdrEl.style.borderLeft='6px solid '+tc;hdrEl.style.padding='6px 10px';hdrEl.style.borderRadius='6px'}
   $('dice').textContent='Dice: '+G.dice;
   try{gmHud()}catch(e){}
   const T=G.turn,fw=!!G.fightWait;
@@ -4068,7 +4119,7 @@ window.__q={G:()=>G,hasAnyAction,superVictims,doSuper,warp,shiftGate,toast,mvDef
 $('bShoot').onclick=onShoot;$('bMove').onclick=onMoveMode;$('bMagic').onclick=onMagic;$('bEnd').onclick=onEnd;
 $('bNew').onclick=()=>{GEN++;$('setup').style.display='flex'};
 $('na').onchange=seatRows;seatRows();try{initCustomQuadrantUI()}catch(e){}try{$('qtSetup').innerHTML=qtTableHTML()}catch(e){}
-$('bStart').onclick=()=>{unlockAudio();try{playQuadrantVoice()}catch(e){}setTimeout(()=>{try{snd('start')}catch(e){}},1000);SETUP_MODE=($('gmode')&&$('gmode').value)||'standard';newGame(SEATS[parseInt($('na').value)].map(q=>({q,human:$('seat'+q).value==='h'})))};
+$('bStart').onclick=()=>{if(!syncFactionSelects())return;unlockAudio();try{playQuadrantVoice()}catch(e){}setTimeout(()=>{try{snd('start')}catch(e){}},1000);SETUP_MODE=($('gmode')&&$('gmode').value)||'standard';newGame(SEATS[parseInt($('na').value)].map(q=>({q,human:$('seat'+q).value==='h',faction:($('fact'+q)&&$('fact'+q).value)||''})))};
 function modeNote(){const m=($('gmode')&&$('gmode').value)||'standard';let t=GAME_MODES[m].d;if(m==='survival'){const n=parseInt($('na').value);const any=SEATS[n].some(q=>{const e=$('seat'+q);return e&&e.value==='h'});if(!any)t+=' No human seat selected: the first seat will play as the human.'}const el=$('modeNote');if(el)el.textContent=m==='standard'?'':t}
 if($('gmode')){$('gmode').onchange=modeNote;$('na').addEventListener('change',modeNote);$('seats').addEventListener('change',modeNote);modeNote()}
 $('cFast').onchange=()=>{if(G)G.fast=$('cFast').checked;$('sFast').checked=$('cFast').checked};
@@ -4087,7 +4138,7 @@ function buildPanels(){
     const el=$('fp'+q);if(!el)continue;
     const terr=G.tn[q],act=!!(G.players[q]&&G.players[q].active),nb=G.pieces.filter(p=>p.t==='X'&&p.quad===q).length;
     el.style.setProperty('--fc','rgb('+TERR[terr]+')');el.className='fpan';el.title=FACT[terr]+' ('+qtTerrName(terr)+') - '+qtSummary(terr); // v0.40 Quadrant traits tooltip
-    let h='<div class="fhd"><i></i><span class="fnm">'+esc(act?FACT[terr]:terr.charAt(0).toUpperCase()+terr.slice(1)+' Wilds')+'</span><span class="fpos">'+CORNER_NAMES[q]+'</span>'+(act?'<span class="fsty'+(G.players[q].human?' hum':'')+'" title="'+esc(G.players[q].human?'Human player':(G.players[q].style?'AI \u00b7 '+G.players[q].style+' \u2014 '+AI_DESC[G.players[q].style]:'AI'))+'">'+(G.players[q].human?'Human':'AI'+(G.players[q].style?' \u00b7 '+G.players[q].style:''))+'</span>':'')+'<span class="fbst">';
+    let h='<div class="fhd"><i></i><span class="fnm">'+esc(act?FACT[terr]:terr.charAt(0).toUpperCase()+terr.slice(1)+' Wilds')+'</span><span class="fpos">'+CORNER_NAMES[q]+'</span>'+(act?'<span class="fsty'+(G.players[q].human?' hum':'')+'" title="'+esc(G.players[q].human?'Human player':(G.players[q].style?'Computer \u00b7 '+G.players[q].style+' \u2014 '+AI_DESC[G.players[q].style]:'Computer'))+'">'+(G.players[q].human?'Human':'Computer'+(G.players[q].style?' \u00b7 '+G.players[q].style:''))+'</span>':'')+'<span class="fbst">';
     for(let i=0;i<nb;i++)h+='<div class="slot bslot" data-k="X"><img alt=""></div>';
     h+='</span></div><div class="tray">';
     if(act)h+=TRAY.map(t=>'<div class="slot" data-k="'+t+'"><img alt=""></div>').join('');
@@ -5048,7 +5099,7 @@ const SLIDES=[
  {h:'Jewels, Relics &amp; Portals',b:['Grab <b>your faction\'s Jewel</b> from the center pedestals and bring it next to your <b>King</b> to unlock a one-time <b>&#9889; King Super</b> that blasts enemies in your quadrant.','Step on a glowing colored <b>Warp Gate</b> to jump across the board. If an enemy stands on the other gate, you fight it there as if you attacked it directly.','Uncover hidden <b>+1 ATK</b> and <b>+1 DEF Relics</b> in each quadrant.']},
  {h:'Beasts',b:['A roaming <b>Beast</b> guards each quadrant.','Beasts never harm Kings, never enter the center neutral zone, and leave their home army alone unless provoked.','Attack one from across a quadrant line and it <b>can cross over to hunt you down!</b>']},
  {h:'Quadrant Traits &amp; Matchups',b:['Every Quadrant has an <b>element</b>, a home <b>Quadrant Trait</b>, and a <b>strong matchup</b> in one other Quadrant.','Traits count in <b>2D melee battles</b> and <b>Range Troop shots</b>, based on the Quadrant of the square being fought over. The center neutral zone gives none.','', qtTableHTML()]},
- {h:'Game Modes',b:['<b>Standard</b>: classic Quadrant rules.','<b>Survival Mode</b>: every AI army allies against you and pushes straight for your <b>King</b>. There is no round limit: <b>defeat every AI King</b> to win. If every human King falls, the survival is over.','<b>Capture the Flag</b>: each army has a <b>Flag</b> on its home King square. Step on an enemy Flag to carry it, and bring it back to your own home Flag square to win. If a carrier falls, the Flag drops there; the owner stepping on its dropped Flag sends it home.','<b>King of the Hill</b>: keep any army piece in the center zone, with no enemy army piece there, for <b>3 turns</b> in a row to win.','Pick a mode on the setup screen. The badge next to the turn display shows the active mode.']},
+ {h:'Game Modes',b:['<b>Standard</b>: classic Quadrant rules.','<b>Survival Mode</b>: every Computer army allies against you and pushes straight for your <b>King</b>. There is no round limit: <b>defeat every Computer King</b> to win. If every human King falls, the survival is over.','<b>Capture the Flag</b>: each army has a <b>Flag</b> on its home King square. Step on an enemy Flag to carry it, and bring it back to your own home Flag square to win. If a carrier falls, the Flag drops there; the owner stepping on its dropped Flag sends it home.','<b>King of the Hill</b>: keep any army piece in the center zone, with no enemy army piece there, for <b>3 turns</b> in a row to win.','Pick a mode on the setup screen. The badge next to the turn display shows the active mode.']},
 ];
 let cur=0,lastFocus=null;
 const $=id=>document.getElementById(id);

@@ -4,7 +4,7 @@
 
 ## **[▶ Play Quadrant in Your Browser](https://orinsstuffongit.github.io/quadrant/)**
 
-**Quadrant** is a tactical fantasy board game fought across four elemental quadrants — four realms, one crown. Current release: **v0.53** (featuring 11 built-in factions, including the new Clockwork / Brass Guild and Prehistoric / Lost Valley quadrants). It runs directly in a desktop web browser, with nothing to download or install. **Quadrant is a PC game**: it is designed for a desktop or laptop with a mouse and is not really intended for phones.
+**Quadrant** is a tactical fantasy board game fought across four elemental quadrants — four realms, one crown. Current release: **v0.55** (featuring 11 built-in factions, Computer opponents, and a faction picker). It runs directly in a desktop web browser, with nothing to download or install. **Quadrant is a PC game**: it is designed for a desktop or laptop with a mouse and is not really intended for phones.
 
 ![Quadrant title screen](screenshots/title.png)
 
